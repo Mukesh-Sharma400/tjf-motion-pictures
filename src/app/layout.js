@@ -5,20 +5,13 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { company, developer, seo } from "./data/site";
 
+// Pages set their own title, description and link preview (see metadata.js)
 export const metadata = {
+  metadataBase: new URL(company.siteUrl),
   title: company.name,
   description: company.description,
   keywords: seo.keywords,
-  author: developer.name,
-  image: seo.image,
-  url: company.siteUrl,
-  type: "website",
-  ogTitle: company.name,
-  ogDescription: company.description,
-  ogImage: seo.image,
-  twitterTitle: company.name,
-  twitterDescription: company.description,
-  twitterImage: seo.image,
+  authors: [developer],
 };
 
 export default function Layout({ children }) {

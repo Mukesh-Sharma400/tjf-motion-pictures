@@ -14,7 +14,13 @@ export const company = {
 export const seo = {
   keywords:
     "short films, filmmaking, storytelling, cinematography, film production",
-  image: "./icon.png",
+  // Shown when a page is shared, e.g. on WhatsApp or Facebook
+  previewImage: {
+    url: "/assets/link-preview.jpg",
+    width: 1200,
+    height: 630,
+    alt: "TJF Motion Pictures",
+  },
 };
 
 // Credited in the footer and page metadata

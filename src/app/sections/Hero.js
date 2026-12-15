@@ -1,7 +1,8 @@
+import Link from "next/link";
 import Image from "next/image";
 import Slider from "react-slick";
 import styled from "styled-components";
-import { heroSlides } from "@/app/data/films";
+import { filmPath, heroSlides } from "@/app/data/films";
 
 export const Hero = () => {
   const settings = {
@@ -21,17 +22,19 @@ export const Hero = () => {
   return (
     <DisplayWrapper>
       <MySlider {...settings}>
-        {heroSlides.map((film, index) => (
+        {heroSlides.map((slide, index) => (
           <MySlideWrapper key={index}>
             <MySlide>
               <SlideImageWrapper>
-                <SlideImage src={film.image} alt={film.title} />
+                <SlideImage src={slide.image} alt={slide.title} />
               </SlideImageWrapper>
             </MySlide>
             <SlideDetailsWrapper>
-              <FilmName>{film.title}</FilmName>
-              <FilmDescription>{film.description}</FilmDescription>
-              <PlayBtn>
+              <FilmName>{slide.title}</FilmName>
+              <FilmDescription>{slide.description}</FilmDescription>
+              <PlayBtn
+                href={slide.film ? filmPath(slide.film) : "/filmography"}
+              >
                 <i className="bi bi-play-fill"></i> Watch Now
               </PlayBtn>
             </SlideDetailsWrapper>
@@ -180,7 +183,8 @@ const SlideDetailsWrapper = styled.div`
   }
 `;
 
-const PlayBtn = styled.button`
+const PlayBtn = styled(Link)`
+  text-decoration: none;
   width: fit-content;
   height: 50px;
   display: flex;

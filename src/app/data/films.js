@@ -44,7 +44,8 @@ export const filmographyList = [
 // TODO: the same film is repeated as a placeholder
 export const moreVideos = [films.theGuilt, films.theGuilt, films.theGuilt];
 
-// Home page slider.
+// Home page slider. Add `film: films.briefCase` to a slide to make its
+// "Watch Now" button open that film. Without it, the button opens Filmography.
 // TODO: placeholder films, replace with real ones
 export const heroSlides = [
   {
