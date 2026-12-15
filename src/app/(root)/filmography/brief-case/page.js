@@ -2,26 +2,11 @@
 
 import styled from "styled-components";
 import ReactPlayer from "react-player";
+import { films, moreVideos } from "@/app/data/films";
 import BaseLayout from "../../../components/BaseLayout";
 
 export default function BriefCase() {
-  const moreVideos = [
-    {
-      title: "The Guilt | Hindi Short Film | Kushal Jadhav | Hook Films",
-      description:
-        "The Short film unfolds as a down falling gangster finds himself in the midst of a dilemma, due to defeated fortune, standing in the way of his mental peace. Dealing with the guilt and sin, the past stands undeniable and hazy. Living in his final moments and getting through his days of Guilt, will he be able to make it in the end or will eventually succumb to his deeds.",
-    },
-    {
-      title: "The Guilt | Hindi Short Film | Kushal Jadhav | Hook Films",
-      description:
-        "The Short film unfolds as a down falling gangster finds himself in the midst of a dilemma, due to defeated fortune, standing in the way of his mental peace. Dealing with the guilt and sin, the past stands undeniable and hazy. Living in his final moments and getting through his days of Guilt, will he be able to make it in the end or will eventually succumb to his deeds.",
-    },
-    {
-      title: "The Guilt | Hindi Short Film | Kushal Jadhav | Hook Films",
-      description:
-        "The Short film unfolds as a down falling gangster finds himself in the midst of a dilemma, due to defeated fortune, standing in the way of his mental peace. Dealing with the guilt and sin, the past stands undeniable and hazy. Living in his final moments and getting through his days of Guilt, will he be able to make it in the end or will eventually succumb to his deeds.",
-    },
-  ];
+  const film = films.briefCase;
 
   return (
     <BaseLayout>
@@ -29,26 +14,16 @@ export default function BriefCase() {
         <MediaWrapper>
           <VideoWrapper>
             <ReactPlayer
-              url="https://youtu.be/xy49Qp3Npdo"
+              url={film.videoUrl}
               controls
               width="100%"
               height="100%"
             />
           </VideoWrapper>
           <DetailsWrapper>
-            <VideoTitle>
-              A Brief Case - A Hindi, Thriller Short Film | some secrets can
-              kill
-            </VideoTitle>
-            <CompanyName>Pocket Films</CompanyName>
-            <VideoDescription>
-              While the city is sleeping, Senior Inspector Deshmukh is secretly
-              out in search of a briefcase. But he cannot accomplish his secret
-              mission without the help of a lock decoding expert Inspector
-              Sadhu. Being loyal to his duty as a cop, will Sadhu help Deshmukh
-              in his dark intended mission? And what is so important in that
-              briefcase?
-            </VideoDescription>
+            <VideoTitle>{film.title}</VideoTitle>
+            <CompanyName>{film.company}</CompanyName>
+            <VideoDescription>{film.description}</VideoDescription>
           </DetailsWrapper>
         </MediaWrapper>
         <MoreVideosWrapper>
@@ -79,6 +54,11 @@ const ContentWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   gap: 2rem;
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    padding: 0 20px;
+  }
 `;
 
 const MediaWrapper = styled.div`
@@ -86,6 +66,10 @@ const MediaWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+
+  @media (max-width: 1024px) {
+    width: 100%;
+  }
 `;
 
 const VideoWrapper = styled.div`
@@ -94,6 +78,11 @@ const VideoWrapper = styled.div`
   overflow: hidden;
   border-radius: 10px;
   background-color: grey;
+
+  @media (max-width: 1024px) {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
 `;
 
 const DetailsWrapper = styled.div`
@@ -131,6 +120,10 @@ const MoreVideosWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
+
+  @media (max-width: 1024px) {
+    width: 100%;
+  }
 `;
 
 const MoreVideoWrapper = styled.div`
@@ -145,6 +138,12 @@ const MoreVideoThumbnail = styled.div`
   overflow: hidden;
   border-radius: 10px;
   background-color: grey;
+
+  @media (max-width: 426px) {
+    width: 130px;
+    min-width: 130px;
+    height: 76px;
+  }
 `;
 
 const MoreVideoDetails = styled.div`

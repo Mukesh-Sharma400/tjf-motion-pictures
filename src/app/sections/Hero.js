@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Slider from "react-slick";
 import styled from "styled-components";
-import backgroundImage from "../../../public/assets/hero-background.png";
+import { heroSlides } from "@/app/data/films";
 
 export const Hero = () => {
   const settings = {
@@ -18,49 +18,10 @@ export const Hero = () => {
     appendDots: (dots) => <StyledDots>{dots}</StyledDots>,
   };
 
-  const films = [
-    {
-      image: backgroundImage,
-      title: "Film 1",
-      description:
-        "A thrilling adventure of a hero embarking on a journey to save the world from impending doom.",
-    },
-    {
-      image: backgroundImage,
-      title: "Film 2",
-      description:
-        "A romantic tale that explores the intricacies of love and relationships in a modern setting.",
-    },
-    {
-      image: backgroundImage,
-      title: "Film 3",
-      description:
-        "A gripping drama that delves into the complexities of family dynamics and secrets.",
-    },
-    {
-      image: backgroundImage,
-      title: "Film 4",
-      description:
-        "An inspiring story of overcoming adversity and finding strength in unexpected places.",
-    },
-    {
-      image: backgroundImage,
-      title: "Film 5",
-      description:
-        "A dark mystery that unravels through a series of unexpected twists and turns.",
-    },
-    {
-      image: backgroundImage,
-      title: "Film 6",
-      description:
-        "A comedic exploration of life's absurdities through the eyes of a quirky protagonist.",
-    },
-  ];
-
   return (
     <DisplayWrapper>
       <MySlider {...settings}>
-        {films.map((film, index) => (
+        {heroSlides.map((film, index) => (
           <MySlideWrapper key={index}>
             <MySlide>
               <SlideImageWrapper>
@@ -71,7 +32,7 @@ export const Hero = () => {
               <FilmName>{film.title}</FilmName>
               <FilmDescription>{film.description}</FilmDescription>
               <PlayBtn>
-                <i class="bi bi-play-fill"></i> Watch Now
+                <i className="bi bi-play-fill"></i> Watch Now
               </PlayBtn>
             </SlideDetailsWrapper>
           </MySlideWrapper>
@@ -112,6 +73,12 @@ const SlideImage = styled(Image)`
   height: auto;
   object-fit: contain;
   transition: all 0.5s ease-in-out;
+
+  /* Fill the slide on screens taller than the image */
+  @media (max-width: 890px), (orientation: portrait) {
+    height: 100%;
+    object-fit: cover;
+  }
 `;
 
 const StyledArrowButton = styled.button`
@@ -143,13 +110,13 @@ const StyledArrowButton = styled.button`
 
 const StyledNextArrow = ({ onClick }) => (
   <StyledArrowButton className="next" onClick={onClick}>
-    <i class="bi bi-caret-right-fill"></i>
+    <i className="bi bi-caret-right-fill"></i>
   </StyledArrowButton>
 );
 
 const StyledPrevArrow = ({ onClick }) => (
   <StyledArrowButton className="prev" onClick={onClick}>
-    <i class="bi bi-caret-left-fill"></i>
+    <i className="bi bi-caret-left-fill"></i>
   </StyledArrowButton>
 );
 
@@ -200,6 +167,17 @@ const SlideDetailsWrapper = styled.div`
   flex-direction: column;
   gap: 10px;
   transition: all 0.5s ease-in-out;
+
+  /* Stay clear of the arrows on sideways phones */
+  @media (max-width: 890px) {
+    left: 70px;
+    right: 70px;
+  }
+
+  @media (max-width: 600px) and (orientation: portrait) {
+    left: 20px;
+    right: 20px;
+  }
 `;
 
 const PlayBtn = styled.button`

@@ -1,6 +1,7 @@
 import CountUp from "react-countup";
 import styled from "styled-components";
-import React, { useEffect, useState } from "react";
+import { stats } from "@/app/data/site";
+import { Fragment, useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
 
 export const Counting = () => {
@@ -17,26 +18,22 @@ export const Counting = () => {
 
   return (
     <DisplayWrapper ref={ref}>
-      <ContentWrapper>
-        <Number>
-          {isVisible ? <CountUp start={0} end={20} duration={5} /> : "0"}+
-        </Number>
-        <Label>Awards</Label>
-      </ContentWrapper>
-      <Divider />
-      <ContentWrapper>
-        <Number>
-          {isVisible ? <CountUp start={0} end={10} duration={5} /> : "0"}+
-        </Number>
-        <Label>Films</Label>
-      </ContentWrapper>
-      <Divider />
-      <ContentWrapper>
-        <Number>
-          {isVisible ? <CountUp start={0} end={100} duration={5} /> : "0"}+
-        </Number>
-        <Label>Countries</Label>
-      </ContentWrapper>
+      {stats.map((stat, index) => (
+        <Fragment key={stat.label}>
+          {index > 0 && <Divider />}
+          <ContentWrapper>
+            <Number>
+              {isVisible ? (
+                <CountUp start={0} end={stat.value} duration={5} />
+              ) : (
+                "0"
+              )}
+              {stat.suffix}
+            </Number>
+            <Label>{stat.label}</Label>
+          </ContentWrapper>
+        </Fragment>
+      ))}
     </DisplayWrapper>
   );
 };

@@ -3,25 +3,22 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 
 import "./globals.css";
 import { Providers } from "./providers";
+import { company, developer, seo } from "./data/site";
 
 export const metadata = {
-  title: "TJF Motion Pictures",
-  description:
-    "Elevating Short Filmmaking to Art: Our Dedicated Team of Writers, Actors, Technicians, and Storytellers Craft Compelling Narratives with Precision and Passion.",
-  keywords:
-    "short films, filmmaking, storytelling, cinematography, film production",
-  author: "Mukesh Sharma",
-  image: "./icon.png",
-  url: "https://tjf-motion-pictures.vercel.app",
+  title: company.name,
+  description: company.description,
+  keywords: seo.keywords,
+  author: developer.name,
+  image: seo.image,
+  url: company.siteUrl,
   type: "website",
-  ogTitle: "TJF Motion Pictures",
-  ogDescription:
-    "Elevating Short Filmmaking to Art: Our Dedicated Team of Writers, Actors, Technicians, and Storytellers Craft Compelling Narratives with Precision and Passion.",
-  ogImage: "./icon.png",
-  twitterTitle: "TJF Motion Pictures",
-  twitterDescription:
-    "Elevating Short Filmmaking to Art: Our Dedicated Team of Writers, Actors, Technicians, and Storytellers Craft Compelling Narratives with Precision and Passion.",
-  twitterImage: "./icon.png",
+  ogTitle: company.name,
+  ogDescription: company.description,
+  ogImage: seo.image,
+  twitterTitle: company.name,
+  twitterDescription: company.description,
+  twitterImage: seo.image,
 };
 
 export default function Layout({ children }) {

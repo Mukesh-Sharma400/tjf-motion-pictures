@@ -1,13 +1,15 @@
 "use client";
 
-import photos from "./photos";
 import { useState } from "react";
 import "react-photo-album/rows.css";
 import styled from "styled-components";
 import "yet-another-react-lightbox/styles.css";
 import Lightbox from "yet-another-react-lightbox";
 import { RowsPhotoAlbum } from "react-photo-album";
+import { albums } from "@/app/data/gallery";
+import { galleryPage } from "@/app/data/pages";
 import BaseLayout from "../../components/BaseLayout";
+import { PageHeader } from "../../components/PageHeader";
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import "yet-another-react-lightbox/plugins/thumbnails.css";
 import Slideshow from "yet-another-react-lightbox/plugins/slideshow";
@@ -16,42 +18,28 @@ import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen";
 
 export default function Gallery() {
   const [index, setIndex] = useState(-1);
+  const [openAlbum, setOpenAlbum] = useState(0);
 
   return (
     <BaseLayout>
-      <HeaderWrapper>
-        <Header>
-          <Heading>Gallery</Heading>
-          <Description>
-            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Animi vero
-            autem assumenda natus, ipsam rem voluptatibus
-          </Description>
-        </Header>
-      </HeaderWrapper>
+      <PageHeader {...galleryPage} />
       <ContentWrapper>
-        <PhotosAlbumWrapper>
-          <AlbumHeading>
-            6th Rajasthan International Film Festival 2020
-          </AlbumHeading>
-          <RowsPhotoAlbum
-            photos={photos}
-            targetRowHeight={150}
-            onClick={({ index }) => setIndex(index)}
-          />
-        </PhotosAlbumWrapper>
-        <PhotosAlbumWrapper>
-          <AlbumHeading>
-            6th Rajasthan International Film Festival 2020
-          </AlbumHeading>
-          <RowsPhotoAlbum
-            photos={photos}
-            targetRowHeight={150}
-            onClick={({ index }) => setIndex(index)}
-          />
-        </PhotosAlbumWrapper>
+        {albums.map((album, albumIndex) => (
+          <PhotosAlbumWrapper key={albumIndex}>
+            <AlbumHeading>{album.heading}</AlbumHeading>
+            <RowsPhotoAlbum
+              photos={album.photos}
+              targetRowHeight={150}
+              onClick={({ index }) => {
+                setOpenAlbum(albumIndex);
+                setIndex(index);
+              }}
+            />
+          </PhotosAlbumWrapper>
+        ))}
       </ContentWrapper>
       <Lightbox
-        slides={photos}
+        slides={albums[openAlbum].photos}
         open={index >= 0}
         index={index}
         close={() => setIndex(-1)}
@@ -61,53 +49,26 @@ export default function Gallery() {
   );
 }
 
-const HeaderWrapper = styled.div`
-  width: 100%;
-  height: 400px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(rgba(0, 0, 0, 0), #0f0f0f),
-    url("assets/hero-background.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-  transition: all 0.5s ease-in-out;
-`;
-
-const Header = styled.div`
-  width: 850px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  text-align: center;
-  transition: all 0.5s ease-in-out;
-`;
-
-const Heading = styled.h1`
-  font-size: 60px;
-  color: white;
-  transition: all 0.5s ease-in-out;
-`;
-
-const Description = styled.p`
-  font-size: 20px;
-  color: white;
-  transition: all 0.5s ease-in-out;
-`;
-
 const ContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 3rem;
   margin: -50px 50px 50px;
+
+  @media (max-width: 768px) {
+    margin: -50px 20px 30px;
+    gap: 2rem;
+  }
 `;
 
 const PhotosAlbumWrapper = styled.div`
   background: #272727;
   padding: 2rem;
   border-radius: 13px;
+
+  @media (max-width: 768px) {
+    padding: 1rem;
+  }
 `;
 
 const AlbumHeading = styled.p`
@@ -116,4 +77,8 @@ const AlbumHeading = styled.p`
   text-align: center;
   margin-bottom: 1.5rem !important;
   transition: all 0.5s ease-in-out;
+
+  @media (max-width: 768px) {
+    font-size: 20px;
+  }
 `;

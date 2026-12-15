@@ -1,29 +1,28 @@
 import styled from "styled-components";
 import emailjs from "@emailjs/browser";
 import { Toast } from "@/app/components/Toast";
-import { useEffect, useRef, useState } from "react";
+import { emailSettings } from "@/app/data/site";
+import { useEffect, useId, useRef, useState } from "react";
 
 export const ContactPopup = ({ handleClose }) => {
   const form = useRef();
+  const closeBtnRef = useRef(null);
+  const fieldId = useId();
   const timeoutRef = useRef(null);
+  const isClosingRef = useRef(false);
   const [opacity, setOpacity] = useState(false);
+  const [isSending, setIsSending] = useState(false);
   const [toast, setToast] = useState({ visible: false, message: "" });
 
-  const handleClosePopupFast = () => {
-    setTimeout(() => {
-      handleClose();
-    }, 1000);
+  // Fades the popup out, then unmounts it after `delay` ms
+  const closePopup = (delay = 1000) => {
+    if (isClosingRef.current) return;
+    isClosingRef.current = true;
     setOpacity(false);
+    setTimeout(handleClose, delay);
   };
 
-  const handleClosePopupSlow = () => {
-    setTimeout(() => {
-      handleClose();
-    }, 3000);
-    setOpacity(false);
-  };
-
-  const showToastMethod = (message) => {
+  const showToast = (message) => {
     setToast({ visible: true, message });
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
@@ -33,99 +32,169 @@ export const ContactPopup = ({ handleClose }) => {
     }, 2000);
   };
 
+  // Accepts Indian and international numbers with spaces, dashes or brackets,
+  // e.g. "98765 43210", "+91 98765 43210", "+44 (20) 7946 0958".
+  // Returns the number without separators, or null if invalid.
+  const normalisePhone = (value) => {
+    const phone = value.replace(/[\s\-().]/g, "");
+    return /^\+?\d{8,15}$/.test(phone) ? phone : null;
+  };
+
   const handleSendMessage = (e) => {
     e.preventDefault();
-    const isValid = form.current.reportValidity();
-    if (isValid) {
-      const nameInput = form.current.elements.from_name;
-      const emailInput = form.current.elements.from_email;
-      const phoneInput = form.current.elements.phone_number;
-      const messageInput = form.current.elements.message;
-      if (nameInput.value.length <= 5) {
-        showToastMethod("Please enter your full name");
-        return;
-      }
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(emailInput.value)) {
-        showToastMethod("Please enter a valid email address");
-        return;
-      }
-      if (phoneInput.value.trim().length != 10) {
-        showToastMethod("Please enter a valid phone number");
-        return;
-      }
-      if (messageInput.value.trim().length <= 20) {
-        showToastMethod("Message should be more than 20 characters");
-        return;
-      }
-      emailjs
-        .sendForm(
-          "service_5ksuaid",
-          "template_7i93fz4",
-          form.current,
-          "xE-9VLmpyymIJNfMP"
-        )
-        .then(
-          (result) => {
-            showToastMethod("Message sent, Thank you for contacting!");
-            e.target.reset();
-            handleClosePopupSlow();
-          },
-          (error) => {
-            showToastMethod("Oops something went wrong");
-          }
-        );
-    } else {
-      showToastMethod("Please fill out all required fields correctly");
+    if (isSending) return;
+
+    const formEl = form.current;
+    if (!formEl.reportValidity()) {
+      showToast("Please fill out all required fields correctly");
+      return;
     }
+
+    const nameInput = formEl.elements.from_name;
+    const emailInput = formEl.elements.from_email;
+    const phoneInput = formEl.elements.phone_number;
+    const messageInput = formEl.elements.message;
+
+    const name = nameInput.value.trim();
+    if (name.length < 2 || !/\p{L}/u.test(name)) {
+      showToast("Please enter your name");
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(emailInput.value.trim())) {
+      showToast("Please enter a valid email address");
+      return;
+    }
+
+    const phone = normalisePhone(phoneInput.value);
+    if (!phone) {
+      showToast("Please enter a valid phone number");
+      return;
+    }
+
+    if (messageInput.value.trim().length < 10) {
+      showToast("Please tell us a little more (at least 10 characters)");
+      return;
+    }
+
+    // Send cleaned-up values
+    nameInput.value = name;
+    emailInput.value = emailInput.value.trim();
+    phoneInput.value = phone;
+
+    setIsSending(true);
+    emailjs
+      .sendForm(
+        emailSettings.serviceId,
+        emailSettings.templateId,
+        formEl,
+        emailSettings.publicKey
+      )
+      .then(
+        () => {
+          showToast("Message sent, Thank you for contacting!");
+          formEl.reset();
+          // Stay mounted until the "Message sent" toast has gone
+          closePopup(2500);
+        },
+        () => {
+          showToast("Oops something went wrong, please try again");
+          setIsSending(false);
+        }
+      );
   };
 
   useEffect(() => {
+    // Move focus into the popup, and back to where it was afterwards
+    const previouslyFocused = document.activeElement;
     setOpacity(true);
+    closeBtnRef.current?.focus();
+    return () => {
+      clearTimeout(timeoutRef.current);
+      previouslyFocused?.focus?.();
+    };
   }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") closePopup();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  });
 
   return (
     <>
-      <ToastWrapper showToast={toast.visible}>
+      <ToastWrapper $showToast={toast.visible} role="status">
         <Toast message={toast.message} />
       </ToastWrapper>
-      <PopupOverlay opacity={opacity}>
-        <PopupContainer opacity={opacity}>
-          <CloseBtn onClick={handleClosePopupFast}>
-            <i class="bi bi-x-circle-fill"></i>
+      <PopupOverlay $opacity={opacity}>
+        <PopupContainer
+          $opacity={opacity}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Contact us"
+        >
+          <CloseBtn
+            ref={closeBtnRef}
+            type="button"
+            aria-label="Close"
+            onClick={() => closePopup()}
+          >
+            <i className="bi bi-x-circle-fill"></i>
           </CloseBtn>
           <ContactForm ref={form} onSubmit={handleSendMessage}>
             <FieldContainer>
-              <Label>Your Full Name</Label>
-              <TextBox placeholder="John Doe" name="from_name" required />
+              <Label htmlFor={`${fieldId}-from_name`}>Your Full Name</Label>
+              <TextBox
+                placeholder="John Doe"
+                id={`${fieldId}-from_name`}
+                name="from_name"
+                autoComplete="name"
+                required
+              />
             </FieldContainer>
             <EmailPhoneWrapper>
               <FieldContainer>
-                <Label>Your Email</Label>
+                <Label htmlFor={`${fieldId}-from_email`}>Your Email</Label>
                 <TextBox
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
                   placeholder="john.doe@gmail.com"
+                  id={`${fieldId}-from_email`}
                   name="from_email"
                   required
                 />
               </FieldContainer>
               <FieldContainer>
-                <Label>Your Phone Number</Label>
+                <Label htmlFor={`${fieldId}-phone_number`}>
+                  Your Phone Number
+                </Label>
                 <TextBox
-                  placeholder="5555555555"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder="98765 43210"
+                  id={`${fieldId}-phone_number`}
                   name="phone_number"
                   required
                 />
               </FieldContainer>
             </EmailPhoneWrapper>
             <FieldContainer>
-              <Label>Your Message</Label>
+              <Label htmlFor={`${fieldId}-message`}>Your Message</Label>
               <TextArea
                 placeholder="Type your message here..."
+                id={`${fieldId}-message`}
                 name="message"
                 required
               />
             </FieldContainer>
-            <Button type="submit">Send Message</Button>
+            <Button type="submit" disabled={isSending} aria-busy={isSending}>
+              {isSending ? "Sending..." : "Send Message"}
+            </Button>
           </ContactForm>
         </PopupContainer>
       </PopupOverlay>
@@ -135,7 +204,7 @@ export const ContactPopup = ({ handleClose }) => {
 
 const ToastWrapper = styled.div`
   position: fixed;
-  top: ${(props) => (props.showToast ? "10%" : "-20%")};
+  top: ${(props) => (props.$showToast ? "10%" : "-20%")};
   left: 50%;
   transform: translateX(-50%);
   z-index: 17;
@@ -153,7 +222,9 @@ const PopupOverlay = styled.div`
   cursor: default;
   background-color: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(2px);
-  opacity: ${(props) => (props.opacity === false ? 0 : 1)};
+  /* Once faded out, let clicks and focus through to the page */
+  pointer-events: ${(props) => (props.$opacity === false ? "none" : "auto")};
+  opacity: ${(props) => (props.$opacity === false ? 0 : 1)};
   transition: all 0.5s ease-in-out;
 `;
 
@@ -165,19 +236,25 @@ const PopupContainer = styled.div`
   width: 75%;
   max-width: 900px;
   max-height: 90%;
+  overflow-y: auto;
   border-radius: 10px;
   padding: 2.5rem;
   background: #0f0f0f;
   box-shadow: 0 0px 20px rgba(0, 0, 0, 0.5);
-  opacity: ${(props) => (props.opacity === false ? 0 : 1)};
+  opacity: ${(props) => (props.$opacity === false ? 0 : 1)};
   transition: all 0.5s ease-in-out;
 
   @media (max-width: 426px) {
     width: 90%;
+    padding: 3rem 1.25rem 1.25rem;
   }
 `;
 
-const CloseBtn = styled.div`
+const CloseBtn = styled.button`
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  z-index: 1;
   width: 25px;
   height: 25px;
   display: flex;
@@ -190,19 +267,18 @@ const CloseBtn = styled.div`
   color: #b92314;
   cursor: pointer;
   transition: all 0.5s ease-in-out;
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px white;
+  }
 `;
 
 const ContactForm = styled.form`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  overflow-y: scroll;
   position: relative;
   transition: all 0.5s ease-in-out;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
 `;
 
 const FieldContainer = styled.div`
@@ -301,4 +377,13 @@ const Button = styled.button`
   width: 100%;
   height: 50px;
   transition: all 0.5s ease-in-out;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px white;
+  }
 `;

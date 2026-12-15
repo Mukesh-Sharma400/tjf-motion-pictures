@@ -4,62 +4,21 @@ import Link from "next/link";
 import Image from "next/image";
 import styled from "styled-components";
 import BaseLayout from "../../components/BaseLayout";
-import film from "../../../../public/assets/film.jpg";
+import { PageHeader } from "../../components/PageHeader";
+import { filmographyPage } from "@/app/data/pages";
+import { filmographyList, filmPath } from "@/app/data/films";
 
 export default function Filmography() {
-  const films = [
-    {
-      href: "/filmography/brief-case",
-      src: film,
-      heading:
-        "A Brief Case - A Hindi, Thriller Short Film | Some secrets can kill",
-      description:
-        "While the city is sleeping, Senior Inspector Deshmukh is secretly out in search of a briefcase. But he cannot accomplish his secret mission without the help of a lock decoding expert Inspector Sadhu. Being loyal to his duty as a cop will Sadhu help Deshmukh in his dark intended mission? And what is so important in that briefcase?",
-    },
-    {
-      href: "/filmography/brief-case",
-      src: film,
-      heading:
-        "A Brief Case - A Hindi, Thriller Short Film | Some secrets can kill",
-      description:
-        "While the city is sleeping, Senior Inspector Deshmukh is secretly out in search of a briefcase. But he cannot accomplish his secret mission without the help of a lock decoding expert Inspector Sadhu. Being loyal to his duty as a cop will Sadhu help Deshmukh in his dark intended mission? And what is so important in that briefcase?",
-    },
-    {
-      href: "/filmography/brief-case",
-      src: film,
-      heading:
-        "A Brief Case - A Hindi, Thriller Short Film | Some secrets can kill",
-      description:
-        "While the city is sleeping, Senior Inspector Deshmukh is secretly out in search of a briefcase. But he cannot accomplish his secret mission without the help of a lock decoding expert Inspector Sadhu. Being loyal to his duty as a cop will Sadhu help Deshmukh in his dark intended mission? And what is so important in that briefcase?",
-    },
-    {
-      href: "/filmography/brief-case",
-      src: film,
-      heading:
-        "A Brief Case - A Hindi, Thriller Short Film | Some secrets can kill",
-      description:
-        "While the city is sleeping, Senior Inspector Deshmukh is secretly out in search of a briefcase. But he cannot accomplish his secret mission without the help of a lock decoding expert Inspector Sadhu. Being loyal to his duty as a cop will Sadhu help Deshmukh in his dark intended mission? And what is so important in that briefcase?",
-    },
-  ];
-
   return (
     <BaseLayout>
-      <HeaderWrapper>
-        <Header>
-          <Heading>Filmography</Heading>
-          <Description>
-            Discover a curated list of films, from iconic blockbusters to
-            acclaimed indie gems, showcasing a wide range of cinematic artistry.
-          </Description>
-        </Header>
-      </HeaderWrapper>
+      <PageHeader {...filmographyPage} />
       <FilmsWrapper>
-        {films.map((film, index) => (
-          <Film href={film.href} key={index}>
+        {filmographyList.map((film, index) => (
+          <Film href={filmPath(film)} key={index}>
             <FilmImageWrapper>
-              <FilmImage src={film.src} alt={film.heading} />
+              <FilmImage src={film.poster} alt={film.title} />
             </FilmImageWrapper>
-            <FilmHeading>{film.heading}</FilmHeading>
+            <FilmHeading>{film.title}</FilmHeading>
             <FilmDescription>{film.description}</FilmDescription>
           </Film>
         ))}
@@ -68,50 +27,21 @@ export default function Filmography() {
   );
 }
 
-const HeaderWrapper = styled.div`
-  width: 100%;
-  height: 400px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(rgba(0, 0, 0, 0), #0f0f0f),
-    url("assets/filmography-background.jpg");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-  transition: all 0.5s ease-in-out;
-`;
-
-const Header = styled.div`
-  width: 850px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  text-align: center;
-  transition: all 0.5s ease-in-out;
-`;
-
-const Heading = styled.h1`
-  font-size: 60px;
-  color: white;
-  transition: all 0.5s ease-in-out;
-`;
-
-const Description = styled.p`
-  font-size: 20px;
-  color: white;
-  transition: all 0.5s ease-in-out;
-`;
-
 const FilmsWrapper = styled.div`
-  width: 850px;
+  width: calc(100% - 40px);
+  max-width: 850px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   margin: -100px auto 0;
   padding: 50px 0;
   gap: 3rem;
   transition: all 0.5s ease-in-out;
+
+  @media (max-width: 768px) {
+    max-width: 500px;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
 `;
 
 const FilmImageWrapper = styled.div`
@@ -124,14 +54,15 @@ const FilmImageWrapper = styled.div`
 
 const FilmImage = styled(Image)`
   width: 100%;
-  height: 235px;
+  height: auto;
+  aspect-ratio: 400 / 235;
   overflow: hidden;
   border-radius: 10px 10px 13px 13px;
   transition: all 0.5s ease-in-out;
 `;
 
 const Film = styled(Link)`
-  width: 400px;
+  width: 100%;
   height: fit-content;
   display: flex;
   flex-direction: column;

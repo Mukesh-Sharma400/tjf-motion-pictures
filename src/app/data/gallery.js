@@ -1,3 +1,7 @@
+// Photo albums on the Gallery page.
+// TODO: these are a demo's photos, hosted on another site that no longer
+// serves them. Replace them with real festival photos.
+
 const breakpoints = [1080, 640, 384, 256, 128, 96, 64, 48];
 
 function assetLink(asset, width) {
@@ -145,4 +149,8 @@ const photos = [
   })),
 }));
 
-export default photos;
+// TODO: the same album is repeated as a placeholder
+export const albums = [
+  { heading: "6th Rajasthan International Film Festival 2020", photos },
+  { heading: "6th Rajasthan International Film Festival 2020", photos },
+];
