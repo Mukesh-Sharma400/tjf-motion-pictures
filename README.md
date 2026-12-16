@@ -28,10 +28,14 @@ Text, films, photos and links live in `src/app/data`:
 | ------------ | ----------------------------------------------------------- |
 | `site.js`    | Company details, menu, contact form settings, social links  |
 | `pages.js`   | Heading, introduction and search description for each page  |
-| `films.js`   | Films, the Filmography list and the home page slider        |
+| `films.js`   | Films, with their awards, credits and videos                |
 | `gallery.js` | Photo albums                                                |
 | `media.js`   | Videos on the Media page                                    |
 
-Placeholder content is marked with `TODO`.
+## Adding a film
 
-To publish a film, add its details and `videoUrl` in `films.js`, and build its page in `src/app/(root)/filmography/<slug>`. Films without content show "not found".
+Add its poster to `public/films` and its details to the top of `src/app/data/films.js`. Its page, card and place on the home page are created from that. Leave out `video` until the film can be watched.
+
+## Adding photos
+
+Each photo needs two files in `public/gallery`: `name.jpg` (up to 1600px) and `name-sm.jpg` (640px). List it in `gallery.js` with the width and height of the large one.

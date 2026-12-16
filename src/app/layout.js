@@ -1,18 +1,23 @@
-import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import { Poppins } from "next/font/google";
+import { Instrument_Sans, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
 import "./globals.css";
 import StyledComponentsRegistry from "./registry";
+import { Header } from "./components/Header";
+import { Contact } from "./components/Contact";
+import { Footer } from "./components/Footer";
 import { company, developer, seo } from "./data/site";
 
-const poppins = Poppins({
+const bodyFont = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
+  variable: "--font-body",
+});
+
+// Tall and narrow, like the lettering on film posters
+const displayFont = Sofia_Sans_Extra_Condensed({
+  subsets: ["latin"],
+  variable: "--font-display",
 });
 
 // Pages set their own title, description and link preview (see metadata.js)
@@ -26,9 +31,14 @@ export const metadata = {
 
 export default function Layout({ children }) {
   return (
-    <html lang="en" className={poppins.variable}>
+    <html lang="en" className={`${bodyFont.variable} ${displayFont.variable}`}>
       <body>
-        <StyledComponentsRegistry>{children}</StyledComponentsRegistry>
+        <StyledComponentsRegistry>
+          <Header />
+          <main>{children}</main>
+          <Contact />
+          <Footer />
+        </StyledComponentsRegistry>
         <Analytics />
       </body>
     </html>

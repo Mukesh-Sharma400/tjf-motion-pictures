@@ -1,8 +1,14 @@
 import { company, seo } from "./data/site";
 
 // Title, description and link preview for one page. Without a `title`, the
-// company name is used on its own.
-export function pageMetadata({ title, description, path }) {
+// company name is used on its own. Without an `image`, the preview shows the
+// default picture from site.js.
+export function pageMetadata({
+  title,
+  description,
+  path,
+  image = seo.previewImage,
+}) {
   const fullTitle = title ? `${title} | ${company.name}` : company.name;
 
   return {
@@ -15,13 +21,13 @@ export function pageMetadata({ title, description, path }) {
       url: path,
       siteName: company.name,
       type: "website",
-      images: [seo.previewImage],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [seo.previewImage],
+      images: [image],
     },
   };
 }

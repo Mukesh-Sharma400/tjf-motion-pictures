@@ -1,45 +1,45 @@
-// Heading, introduction and background image at the top of each page.
+// Heading and introduction at the top of each page.
 // `seo` is the title and description for search results and link previews.
 
 import { company } from "./site";
 
 export const homePage = {
   seo: { description: company.description },
+  heading: "We produce exciting short films.",
+  description:
+    "A passionate team of writers, actors, technicians and storytellers from Mumbai.",
+  // Shown beside the buttons
+  note: "A Brief Case has been viewed in 190+ countries on ZEE5.",
 };
 
 export const filmographyPage = {
   seo: {
     title: "Filmography",
     description:
-      "Watch short films by TJF Motion Pictures, including the Hindi thriller A Brief Case.",
+      "Watch Hindi short films by TJF Motion Pictures: A Brief Case, Crossroads, The Guilt and A Walk in the Dark.",
   },
   heading: "Filmography",
   description:
-    "Discover a curated list of films, from iconic blockbusters to acclaimed indie gems, showcasing a wide range of cinematic artistry.",
-  backgroundImage: "/assets/filmography-background.jpg",
+    "Five short films directed by Kushal Jadhav. Four are free to watch right here.",
 };
 
 export const galleryPage = {
   seo: {
     title: "Gallery",
-    description: "Photos of TJF Motion Pictures at film festivals and events.",
+    description:
+      "Photos of TJF Motion Pictures at film festivals in Mumbai, Jaipur and beyond.",
   },
   heading: "Gallery",
-  // TODO: placeholder text
   description:
-    "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Animi vero autem assumenda natus, ipsam rem voluptatibus",
-  backgroundImage: "/assets/hero-background.png",
+    "The people, trophies and screenings from nine festivals and awards.",
 };
 
 export const mediaPage = {
   seo: {
     title: "Media",
     description:
-      "Award moments and videos from TJF Motion Pictures, including the Best Director award for Kushal Jadhav.",
+      "Award moments, screenings, Q&As and news coverage of TJF Motion Pictures' short films.",
   },
   heading: "Media",
-  // TODO: placeholder text
-  description:
-    "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Animi vero autem assumenda natus, ipsam rem voluptatibus",
-  backgroundImage: "/assets/media-background.jpeg",
+  description: "Award moments, screenings and news coverage of our films.",
 };

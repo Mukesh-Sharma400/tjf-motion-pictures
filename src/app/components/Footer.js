@@ -1,83 +1,84 @@
+"use client";
+
 import styled from "styled-components";
-import { company, developer } from "@/app/data/site";
+import { company, developer, socialLinks } from "@/app/data/site";
+import { Container } from "./ui";
 
-export const Footer = () => {
-  const currentYear = new Date().getFullYear();
+export const Footer = () => (
+  <Wrapper as="footer">
+    <Socials>
+      {socialLinks.map((social) => (
+        <li key={social.href}>
+          <a
+            href={social.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={social.label}
+          >
+            {social.icon ? (
+              <i className={`bi ${social.icon}`}></i>
+            ) : (
+              <b>{social.initial}</b>
+            )}
+          </a>
+        </li>
+      ))}
+    </Socials>
+    <p>
+      © {new Date().getFullYear()} {company.name}, {company.location}
+    </p>
+    <p>
+      Designed and developed by{" "}
+      <a href={developer.url} target="_blank" rel="noreferrer">
+        {developer.name}
+      </a>
+    </p>
+  </Wrapper>
+);
 
-  return (
-    <DisplayWrapper>
-      <BottomWrapper>
-        <LeftSide>
-          <p>
-            © {currentYear} <span>{company.name}</span>. All rights reserved.
-          </p>
-        </LeftSide>
-        <RightSide>
-          <p>
-            Designed and Developed by{" "}
-            <a href={developer.url} target="_blank">
-              {developer.name}
-            </a>
-          </p>
-        </RightSide>
-      </BottomWrapper>
-    </DisplayWrapper>
-  );
-};
-
-const DisplayWrapper = styled.div`
-  width: 100%;
-  height: 100%;
+const Wrapper = styled(Container)`
   display: flex;
-  flex-direction: column;
-  gap: 50px;
-  padding: 50px;
-  transition: all 0.5s ease-in-out;
-
-  @media (max-width: 768px) {
-    padding: 30px 20px;
-  }
-`;
-
-const BottomWrapper = styled.div`
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  color: white;
+  gap: 12px 28px;
+  padding-top: 40px;
+  padding-bottom: 40px;
   font-size: 15px;
-  transition: all 0.5s ease-in-out;
+  color: var(--text-soft);
 
-  @media (max-width: 768px) {
-    font-size: 13px;
+  p a {
+    color: var(--text);
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 820px) {
     flex-direction: column;
-    gap: 10px;
     text-align: center;
   }
 `;
 
-const LeftSide = styled.div`
-  transition: all 0.5s ease-in-out;
-
-  span {
-    font-weight: 600;
-  }
-`;
-
-const RightSide = styled.div`
-  transition: all 0.5s ease-in-out;
+const Socials = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 
   a {
-    color: white;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--glass-light);
+    border: 1px solid var(--glass-edge);
+    color: var(--text);
+    font-size: 19px;
+    line-height: 1;
     text-decoration: none;
-    transition: all 0.5s ease-in-out;
+    transition: background-color 0.2s;
 
-    font-weight: 600;
     &:hover {
-      cursor: pointer;
-      color: royalBlue;
+      background: rgba(255, 255, 255, 0.22);
     }
   }
 `;

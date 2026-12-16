@@ -8,12 +8,14 @@ export const company = {
   logo,
   siteUrl: "https://tjf-motion-pictures.vercel.app",
   description:
-    "Elevating Short Filmmaking to Art: Our Dedicated Team of Writers, Actors, Technicians, and Storytellers Craft Compelling Narratives with Precision and Passion.",
+    "TJF Motion Pictures is a Mumbai film production company making award-winning Hindi short films, including A Brief Case and Crossroads.",
+  email: "tjfmotionpictures@gmail.com",
+  location: "Mumbai, Maharashtra, India",
 };
 
 export const seo = {
   keywords:
-    "short films, filmmaking, storytelling, cinematography, film production",
+    "TJF Motion Pictures, Hindi short films, Kushal Jadhav, A Brief Case, Newton's Pendulum, Crossroads, Mumbai film production",
   // Shown when a page is shared, e.g. on WhatsApp or Facebook
   previewImage: {
     url: "/assets/link-preview.jpg",
@@ -47,45 +49,36 @@ export const emailSettings = {
   publicKey: "xE-9VLmpyymIJNfMP",
 };
 
-// Counters for sections/Counting.js, which no page shows yet.
-export const stats = [
-  { value: 20, suffix: "+", label: "Awards" },
-  { value: 10, suffix: "+", label: "Films" },
-  { value: 100, suffix: "+", label: "Countries" },
-];
-
-// Not shown anywhere yet.
-// TODO: replace with TJF's own accounts. These are the developer's, and
-// Pinterest and YouTube both point to Threads.
 export const socialLinks = [
   {
-    className: "bi bi-facebook",
-    href: "https://www.facebook.com/MukeshSharma400",
-    label: "Facebook",
+    icon: "bi-youtube",
+    href: "https://www.youtube.com/@tjf_motion_pictures",
+    label: "YouTube",
   },
   {
-    className: "bi bi-twitter-x",
-    href: "https://twitter.com/mukesh_sharma36",
-    label: "Twitter / X",
-  },
-  {
-    className: "bi bi-instagram",
-    href: "https://www.instagram.com/mukesh_sharma400",
+    icon: "bi-instagram",
+    href: "https://www.instagram.com/tjf_motion_pictures/",
     label: "Instagram",
   },
   {
-    className: "bi bi-threads",
-    href: "https://www.threads.net/mukesh_sharma400",
-    label: "Threads",
+    icon: "bi-facebook",
+    href: "https://www.facebook.com/tjfmotionpictures/",
+    label: "Facebook",
   },
   {
-    className: "bi bi-pinterest",
-    href: "https://www.threads.net/mukesh_sharma400",
+    icon: "bi-twitter-x",
+    href: "https://twitter.com/TJFMotionPic",
+    label: "X (Twitter)",
+  },
+  {
+    icon: "bi-pinterest",
+    href: "https://in.pinterest.com/tjfmotionpic/",
     label: "Pinterest",
   },
   {
-    className: "bi bi-youtube",
-    href: "https://www.threads.net/mukesh_sharma400",
-    label: "YouTube",
+    // The icon set has no Tumblr logo, so its initial is shown instead
+    initial: "t",
+    href: "https://tjfmotionpictures.tumblr.com/",
+    label: "Tumblr",
   },
 ];

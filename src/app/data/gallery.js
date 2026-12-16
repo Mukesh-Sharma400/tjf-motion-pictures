@@ -1,156 +1,169 @@
 // Photo albums on the Gallery page.
-// TODO: these are a demo's photos, hosted on another site that no longer
-// serves them. Replace them with real festival photos.
+// Each photo has two files in public/gallery: <file>.jpg and a small
+// <file>-sm.jpg (640px) for the grid. Width and height are the large file's.
 
-const breakpoints = [1080, 640, 384, 256, 128, 96, 64, 48];
-
-function assetLink(asset, width) {
-  return `https://assets.react-photo-album.com/_next/image?url=${encodeURIComponent(
-    `/_next/static/media/${asset}`
-  )}&w=${width}&q=75`;
-}
-
-const photos = [
-  {
-    asset: "image01.018d1d35.jpg",
-    width: 1080,
-    height: 780,
-    alt: "Hiking boots",
-  },
-  {
-    asset: "image02.cf33eff7.jpg",
-    width: 1080,
-    height: 1620,
-    alt: "Purple petaled flowers near a mountain",
-  },
-  {
-    asset: "image03.cdc32b45.jpg",
-    width: 1080,
-    height: 720,
-    alt: "A person pointing at a beige map",
-  },
-  {
-    asset: "image04.9a1f6335.jpg",
-    width: 1080,
-    height: 720,
-    alt: "Two hikers walking toward a snow-covered mountain",
-  },
-  {
-    asset: "image05.d7ef12b4.jpg",
-    width: 1080,
-    height: 1620,
-    alt: "A silver and black coffee mug on a brown wooden table",
-  },
-  {
-    asset: "image06.4ab952e3.jpg",
-    width: 1080,
-    height: 607,
-    alt: "A worm's eye view of trees at night",
-  },
-  {
-    asset: "image07.ac608196.jpg",
-    width: 1080,
-    height: 608,
-    alt: "A pine tree forest near a mountain at sunset",
-  },
-  {
-    asset: "image08.95e095b5.jpg",
-    width: 1080,
-    height: 720,
-    alt: "Silhouette photo of three hikers near tall trees",
-  },
-  {
-    asset: "image09.fa6c4764.jpg",
-    width: 1080,
-    height: 1549,
-    alt: "A person sitting near a bonfire surrounded by trees",
-  },
-  {
-    asset: "image10.411ea655.jpg",
-    width: 1080,
-    height: 720,
-    alt: "Green moss on gray rocks in a river",
-  },
-  {
-    asset: "image11.f3ea483a.jpg",
-    width: 1080,
-    height: 694,
-    alt: "Landscape photography of mountains",
-  },
-  {
-    asset: "image12.5a9347ea.jpg",
-    width: 1080,
-    height: 1620,
-    alt: "A pathway between green trees during daytime",
-  },
-  {
-    asset: "image13.ce46dd98.jpg",
-    width: 1080,
-    height: 720,
-    alt: "A man wearing a black jacket and backpack standing on a grass field during sunset",
-  },
-  {
-    asset: "image14.68b2812c.jpg",
-    width: 1080,
-    height: 1440,
-    alt: "Green pine trees under white clouds during the daytime",
-  },
-  {
-    asset: "image15.4461facf.jpg",
-    width: 1080,
-    height: 1620,
-    alt: "A hiker sitting near the cliff",
-  },
-  {
-    asset: "image16.5ad17d8b.jpg",
-    width: 1080,
-    height: 810,
-    alt: "A tall mountain with a waterfall running down its side",
-  },
-  {
-    asset: "image17.a242e897.jpg",
-    width: 1080,
-    height: 595,
-    alt: "Blue mountains",
-  },
-  {
-    asset: "image18.0479bde8.jpg",
-    width: 1080,
-    height: 160,
-    alt: "Green trees on a brown mountain under a blue sky during the daytime",
-  },
-  {
-    asset: "image19.ab7b61f4.jpg",
-    width: 1080,
-    height: 810,
-    alt: "A red flower on a green grass field during the daytime",
-  },
-  {
-    asset: "image20.f62571df.jpg",
-    width: 1080,
-    height: 720,
-    alt: "A sign warning people not to disturb nature",
-  },
-  {
-    asset: "image21.14c9bee0.jpg",
-    width: 1080,
-    height: 1440,
-    alt: "A small creek in Yosemite National Park",
-  },
-].map(({ asset, alt, width, height }) => ({
-  src: assetLink(asset, width),
-  alt,
+const photo = (file, width, height, caption) => ({
+  src: `/gallery/${file}.jpg`,
+  thumbnail: `/gallery/${file}-sm.jpg`,
   width,
   height,
-  srcSet: breakpoints.map((breakpoint) => ({
-    src: assetLink(asset, breakpoint),
-    width: breakpoint,
-    height: Math.round((height / width) * breakpoint),
-  })),
-}));
+  caption,
+});
 
-// TODO: the same album is repeated as a placeholder
 export const albums = [
-  { heading: "6th Rajasthan International Film Festival 2020", photos },
-  { heading: "6th Rajasthan International Film Festival 2020", photos },
+  {
+    id: "riff-2020",
+    name: "6th Rajasthan International Film Festival",
+    when: "Jaipur, 2020",
+    photos: [
+      photo("riff-2020-01", 1600, 1600, "Actor Anup Soni and short filmmaker Kushal Jadhav"),
+      photo("riff-2020-02", 1600, 1600, "Actor-director Ananth Mahadevan and short filmmaker Kushal Jadhav"),
+      photo("riff-2020-03", 1600, 1600, "Actor Yashpal Sharma and short filmmaker Kushal Jadhav"),
+      photo("riff-2020-04", 1598, 1600, "Actor Rituraj and short filmmaker Kushal Jadhav"),
+      photo("riff-2020-05", 1200, 1600, "Legendary filmmaker Rahul Rawail and short filmmaker Kushal Jadhav"),
+      photo("riff-2020-06", 1600, 1200, "Ananth Mahadevan and short filmmaker Kushal Jadhav"),
+      photo("riff-2020-07", 1080, 713, "Kushal Jadhav receiving the award"),
+      photo("riff-2020-08", 1600, 1200, "At the screening of short film A Brief Case at Cinepolis, Jaipur"),
+      photo("riff-2020-09", 677, 677),
+      photo("riff-2020-10", 1078, 720, "Receiving certificate for A Brief Case"),
+      photo("riff-2020-11", 1078, 720),
+      photo("riff-2020-12", 742, 490, "Director Kushal Jadhav receiving the Best Experimental Short Film award"),
+      photo("riff-2020-13", 1080, 1080, "Kushal Jadhav at 6th Rajasthan International Film Festival 2020"),
+      photo("riff-2020-14", 1200, 1600, "A Brief Case wins the Best Experimental Short Film Award at 6th Rajasthan International Film Festival 2020"),
+      photo("riff-2020-15", 1600, 1200, "A Brief Case wins the Best Experimental Short Film Award at 6th Rajasthan International Film Festival 2020"),
+      photo("riff-2020-16", 1200, 1600, "A Brief Case wins the Best Experimental Short Film Award at 6th Rajasthan International Film Festival 2020"),
+      photo("riff-2020-17", 1200, 1600, "Kushal Jadhav at 6th Rajasthan International Film Festival 2020 in Jaipur"),
+      photo("riff-2020-18", 1080, 1080),
+      photo("riff-2020-19", 1080, 1080),
+      photo("riff-2020-20", 1600, 1166, "A Brief Case got appreciated at 6th Rajasthan International Film Festival 2020 in Jaipur"),
+      photo("riff-2020-21", 1127, 1600),
+    ],
+  },
+  {
+    id: "mwfiff-2019",
+    name: "Moonwhite Films International Film Fest",
+    when: "Mumbai, 2019",
+    photos: [
+      photo("mwfiff-2019-01", 1600, 1600, "Actor Iqbal Khan with Director Kushal Jadhav"),
+      photo("mwfiff-2019-02", 1599, 1600, "Actor Ishtiyak Khan and Director Kushal Jadhav"),
+      photo("mwfiff-2019-03", 640, 640, "Actor Rajesh Balwan with Director Kushal Jadhav and Actor Anand Jaiswal"),
+      photo("mwfiff-2019-04", 640, 485, "Kushal Jadhav receiving Best Director trophy from Pt. Suvashit Raj"),
+      photo("mwfiff-2019-05", 720, 480, "Kushal Jadhav receiving Best Director trophy from Pt. Suvashit Raj"),
+      photo("mwfiff-2019-06", 1600, 1381, "Actor Anant Jog with Director Kushal Jadhav"),
+      photo("mwfiff-2019-07", 1600, 1325, "Actor Ganesh Mayekar and Director Kushal Jadhav"),
+      photo("mwfiff-2019-08", 1600, 1304, "Actor Ganesh Mayekar and Director Kushal Jadhav"),
+      photo("mwfiff-2019-09", 1600, 900, "Kushal Jadhav at Moonwhite Films International Film Fest"),
+      photo("mwfiff-2019-10", 720, 480, "Devashish Sargam, Founder and Director of Moonwhite Films International Film Fest, with Director Kushal Jadhav"),
+      photo("mwfiff-2019-11", 720, 480),
+      photo("mwfiff-2019-12", 1600, 1200, "Director Kushal Jadhav and Actor Anand Jaiswal and crew"),
+      photo("mwfiff-2019-13", 1600, 1600, "Director Kushal Jadhav wins at Moonwhite Films International Film Fest 2019"),
+      photo("mwfiff-2019-14", 1600, 1399, "Director Kushal Jadhav wins at Moonwhite Films International Film Fest 2019"),
+      photo("mwfiff-2019-15", 1600, 926, "Director Kushal Jadhav and Assistant Director Aditya Tambe at Moonwhite Films International Film Fest 2019"),
+      photo("mwfiff-2019-16", 1108, 1600, "Actor Anand Jaiswal"),
+      photo("mwfiff-2019-17", 1600, 1207, "The Founder and Director of Moonwhite Films International Film Fest Devashish Sargam with Director Kushal Jadhav and Actor Anand Jaiswal"),
+      photo("mwfiff-2019-18", 1471, 1600, "Kushal Jadhav with actors Ruma Rai and Anand Jaiswal"),
+      photo("mwfiff-2019-19", 1159, 1600, "The Founder and Director of Moonwhite Films International Film Fest Devashish Sargam with Director Kushal Jadhav and Actor Anand Jaiswal"),
+      photo("mwfiff-2019-20", 908, 1600, "Writer Abhishek Pandurangi with the film poster at the INOX screening"),
+      photo("mwfiff-2019-21", 1600, 1187, "Director Kushal Jadhav and Assistant Director Aditya Tambe at INOX for the film's screening at Moonwhite Films International Film Fest"),
+      photo("mwfiff-2019-22", 1109, 1600),
+      photo("mwfiff-2019-23", 1600, 1600, "Devashish Sargam, Kushal Jadhav and Abhishek Pandurangi"),
+      photo("mwfiff-2019-24", 1600, 1200, "Writer Abhishek Pandurangi at Moonwhite Films International Film Fest"),
+      photo("mwfiff-2019-25", 1600, 1200, "Kushal Jadhav, Anand Jaiswal and Aditya Tambe at Moonwhite Films International Film Fest"),
+      photo("mwfiff-2019-26", 1600, 1200, "Kushal Jadhav and Anand Jaiswal"),
+      photo("mwfiff-2019-27", 1200, 1600, "Kushal Jadhav and Anand Jaiswal"),
+      photo("mwfiff-2019-28", 720, 480, "Crew of A Brief Case"),
+      photo("mwfiff-2019-29", 1600, 885, "Kushal Jadhav and Anand Jaiswal at the award ceremony of Moonwhite Films International Film Fest"),
+      photo("mwfiff-2019-30", 1600, 1118),
+    ],
+  },
+  {
+    id: "rangkarmi-2019",
+    name: "Rangkarmi International Short Film Festival",
+    when: "Mumbai, 2019",
+    photos: [
+      photo("rangkarmi-2019-01", 1200, 1600, "Actor-director Vijay Gokhale"),
+      photo("rangkarmi-2019-02", 1200, 1600, "Actress Supriya Vinod with Kushal Jadhav and Reshma Jadhav"),
+      photo("rangkarmi-2019-03", 1600, 1200, "Actor-director Vijay Gokhale and A Brief Case team"),
+      photo("rangkarmi-2019-04", 1600, 1200, "A Brief Case team"),
+      photo("rangkarmi-2019-05", 1600, 1200, "A Brief Case team"),
+      photo("rangkarmi-2019-06", 1600, 1200, "A Brief Case team"),
+      photo("rangkarmi-2019-07", 1600, 1200, "Kushal Jadhav at Rangkarmi International Short Film Festival 2019, Mumbai"),
+    ],
+  },
+  {
+    id: "giff-2019",
+    name: "Global Indian Film Festival",
+    when: "2019",
+    photos: [
+      photo("giff-2019-01", 960, 960, "Actor Ashish Vidyarthi and Kushal Jadhav at Global Indian Film Festival 2019"),
+      photo("giff-2019-02", 960, 644, "Director of The Guilt, Kushal Jadhav with the honorable guests Mr. Mukesh Sharma and Mr. Aneel Kashi Murarka at Global Indian Film Festival 2019"),
+      photo("giff-2019-03", 616, 960, "Filmmaker Kushal Jadhav at Global Indian Film Festival 2019"),
+    ],
+  },
+  {
+    id: "icff-2019",
+    name: "7th Indian Cine Film Fest",
+    when: "Mumbai, 2019",
+    photos: [
+      photo("icff-2019-01", 1200, 1600, "Kushal Jadhav with Festival Director Rambhul Singh"),
+      photo("icff-2019-02", 1600, 1066, "Kushal Jadhav receiving the Best Film winner certificate (Special Festival Mention)"),
+      photo("icff-2019-03", 756, 960, "Director Kushal Jadhav and AD Aditya at 7th Indian Cine Film Fest 2019"),
+      photo("icff-2019-04", 960, 960, "A Brief Case wins Special Festival Mention at 7th Indian Cine Film Fest 2019 Mumbai"),
+    ],
+  },
+  {
+    id: "golden-frames-2019",
+    name: "Golden Frames International Short Film Festival",
+    when: "2019",
+    photos: [
+      photo("golden-frames-2019-01", 960, 959, "Actor Anand Jaiswal and Director Kushal Jadhav"),
+      photo("golden-frames-2019-02", 875, 875, "Amita Singh, Anand Jaiswal and Kushal Jadhav"),
+      photo("golden-frames-2019-03", 960, 664, "Festival certificate"),
+    ],
+  },
+  {
+    id: "mwfiff-2018",
+    name: "Moonwhite Films International Film Fest",
+    when: "2018",
+    photos: [
+      photo("mwfiff-2018-01", 480, 480, "Ghazal singer Anup Jalota presenting award to the director of Crossroads Kushal Jadhav"),
+      photo("mwfiff-2018-02", 720, 480, "Ghazal singer Anup Jalota presenting award to the director of Crossroads Kushal Jadhav"),
+      photo("mwfiff-2018-03", 1200, 1600, "Crossroads won best actor award and Kushal Jadhav collected it on behalf of Kiran Patil"),
+      photo("mwfiff-2018-04", 1600, 1295, "Devashish Sargam at Moonwhite Films International Film Fest Awards night"),
+      photo("mwfiff-2018-05", 1600, 1200, "Crossroads team with Devashish Sargam the founder and director of Moonwhite Films International Film Fest"),
+      photo("mwfiff-2018-06", 1600, 1488, "Kushal Jadhav at Moonwhite Films International Film Fest"),
+      photo("mwfiff-2018-07", 792, 1056, "Rohini Kamble and Mona Ovhal"),
+      photo("mwfiff-2018-08", 1200, 1600, "Crossroads won best actor award and Kushal Jadhav collected it on behalf of Kiran Patil"),
+      photo("mwfiff-2018-09", 792, 1056, "Crossroads team with Best Actor trophy and Certificates at the Moonwhite Films International Film Fest Awards night"),
+      photo("mwfiff-2018-10", 1200, 1600, "Actress Mona Ovhal at the Moonwhite Films International Film Fest Awards night"),
+      photo("mwfiff-2018-11", 1200, 1600, "Filmmaker Kushal Jadhav and Cinematographer Harshad Jadhav at Moonwhite Films International Film Fest Awards night"),
+      photo("mwfiff-2018-12", 1254, 1600, "Kushal Jadhav at Moonwhite Films International Film Fest Awards night"),
+      photo("mwfiff-2018-13", 1200, 1600, "Kushal Jadhav at Moonwhite Films International Film Fest Awards night"),
+    ],
+  },
+  {
+    id: "my-mumbai-2018",
+    name: "6th My Mumbai International Short Film Festival",
+    when: "2018",
+    photos: [
+      photo("my-mumbai-2018-01", 720, 960, "Indian stand-up comedian Navin Prabhakar"),
+      photo("my-mumbai-2018-02", 720, 960, "Actor Kanchan Pagare"),
+      photo("my-mumbai-2018-03", 960, 730, "Kushal Jadhav and Harshad Jadhav"),
+      photo("my-mumbai-2018-04", 929, 928, "Cast and crew at the screening of their short film Crossroads at 6th My Mumbai International Short Film Festival"),
+      photo("my-mumbai-2018-05", 601, 600, "Kushal Jadhav and Harshad Jadhav at the screening of their short film Crossroads at 6th My Mumbai International Short Film Festival"),
+      photo("my-mumbai-2018-06", 681, 682, "Mona Ovhal at the screening of their short film Crossroads at 6th My Mumbai International Short Film Festival"),
+      photo("my-mumbai-2018-07", 826, 960, "Filmmaker Kushal Jadhav at the screening of their short film Crossroads at 6th My Mumbai International Short Film Festival"),
+      photo("my-mumbai-2018-08", 713, 960, "Cinematographer Harshad Jadhav at the screening of their short film Crossroads at 6th My Mumbai International Short Film Festival"),
+    ],
+  },
+  {
+    id: "indie-film-chart-2019",
+    name: "Indie Film Chart",
+    when: "UK, 2019",
+    photos: [
+      photo("indie-film-chart-2019-01", 425, 598, "Best Film winner, Indie Film Chart"),
+      photo("indie-film-chart-2019-02", 1200, 630),
+      photo("indie-film-chart-2019-03", 1386, 903, "A Brief Case scored highest"),
+    ],
+  },
 ];

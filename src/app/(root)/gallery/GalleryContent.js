@@ -1,84 +1,112 @@
 "use client";
 
 import { useState } from "react";
-import "react-photo-album/rows.css";
 import styled from "styled-components";
-import "yet-another-react-lightbox/styles.css";
-import Lightbox from "yet-another-react-lightbox";
 import { RowsPhotoAlbum } from "react-photo-album";
+import "react-photo-album/rows.css";
+import Lightbox from "yet-another-react-lightbox";
+import Captions from "yet-another-react-lightbox/plugins/captions";
+import Counter from "yet-another-react-lightbox/plugins/counter";
+import Zoom from "yet-another-react-lightbox/plugins/zoom";
+import "yet-another-react-lightbox/styles.css";
+import "yet-another-react-lightbox/plugins/captions.css";
+import "yet-another-react-lightbox/plugins/counter.css";
+import { Ambient } from "@/app/components/Ambient";
+import { Container, PageHeader, panel } from "@/app/components/ui";
+import { findFilm } from "@/app/data/films";
 import { albums } from "@/app/data/gallery";
 import { galleryPage } from "@/app/data/pages";
-import BaseLayout from "../../components/BaseLayout";
-import { PageHeader } from "../../components/PageHeader";
-import Zoom from "yet-another-react-lightbox/plugins/zoom";
-import "yet-another-react-lightbox/plugins/thumbnails.css";
-import Slideshow from "yet-another-react-lightbox/plugins/slideshow";
-import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
-import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen";
+
+// Small pictures for the grid, and large ones with captions for the lightbox
+const thumbnails = (album) =>
+  album.photos.map((photo) => ({
+    key: photo.src,
+    src: photo.thumbnail,
+    width: photo.width,
+    height: photo.height,
+    alt: photo.caption ?? `Photo from ${album.name}`,
+  }));
+
+const slides = (album) =>
+  album.photos.map((photo) => ({
+    src: photo.src,
+    width: photo.width,
+    height: photo.height,
+    alt: photo.caption ?? `Photo from ${album.name}`,
+    description: photo.caption,
+  }));
 
 export default function GalleryContent() {
+  const [openAlbum, setOpenAlbum] = useState(albums[0]);
   const [index, setIndex] = useState(-1);
-  const [openAlbum, setOpenAlbum] = useState(0);
 
   return (
-    <BaseLayout>
+    <>
+      <Ambient images={[findFilm("the-guilt").poster]} />
       <PageHeader {...galleryPage} />
-      <ContentWrapper>
-        {albums.map((album, albumIndex) => (
-          <PhotosAlbumWrapper key={albumIndex}>
-            <AlbumHeading>{album.heading}</AlbumHeading>
+      <Container>
+        {albums.map((album) => (
+          <Album key={album.id} id={album.id}>
+            <h2>{album.name}</h2>
+            <p>
+              {album.when} · {album.photos.length} photos
+            </p>
             <RowsPhotoAlbum
-              photos={album.photos}
-              targetRowHeight={150}
+              photos={thumbnails(album)}
+              targetRowHeight={(width) => (width < 600 ? 150 : 220)}
+              rowConstraints={{ singleRowMaxHeight: 300 }}
+              spacing={10}
+              defaultContainerWidth={1180}
+              componentsProps={{ button: { "aria-haspopup": "dialog" } }}
               onClick={({ index }) => {
-                setOpenAlbum(albumIndex);
+                setOpenAlbum(album);
                 setIndex(index);
               }}
             />
-          </PhotosAlbumWrapper>
+          </Album>
         ))}
-      </ContentWrapper>
+      </Container>
       <Lightbox
-        slides={albums[openAlbum].photos}
+        slides={slides(openAlbum)}
         open={index >= 0}
         index={index}
         close={() => setIndex(-1)}
-        plugins={[Fullscreen, Slideshow, Thumbnails, Zoom]}
+        plugins={[Captions, Counter, Zoom]}
+        captions={{ descriptionTextAlign: "center" }}
+        controller={{ closeOnBackdropClick: true }}
       />
-    </BaseLayout>
+    </>
   );
 }
 
-const ContentWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
-  margin: -50px 50px 50px;
+const Album = styled.section`
+  ${panel}
+  padding: clamp(16px, 2.6vw, 32px);
+  border-radius: var(--radius);
 
-  @media (max-width: 768px) {
-    margin: -50px 20px 30px;
-    gap: 2rem;
+  & + & {
+    margin-top: clamp(20px, 3vw, 36px);
   }
-`;
 
-const PhotosAlbumWrapper = styled.div`
-  background: #272727;
-  padding: 2rem;
-  border-radius: 13px;
-
-  @media (max-width: 768px) {
-    padding: 1rem;
+  h2 {
+    font-size: clamp(30px, 3.6vw, 44px);
   }
-`;
 
-const AlbumHeading = styled.p`
-  font-size: 25px;
-  color: white;
-  text-align: center;
-  margin-bottom: 1.5rem !important;
-  transition: all 0.5s ease-in-out;
+  > p {
+    margin: 6px 0 20px;
+    color: var(--text-soft);
+  }
 
-  @media (max-width: 768px) {
-    font-size: 20px;
+  .react-photo-album--photo {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .react-photo-album--image {
+    transition: transform 0.4s ease;
+  }
+
+  .react-photo-album--photo:hover .react-photo-album--image {
+    transform: scale(1.05);
   }
 `;

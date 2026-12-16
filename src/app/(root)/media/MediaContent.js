@@ -1,78 +1,44 @@
 "use client";
 
 import styled from "styled-components";
-import { mediaPage } from "@/app/data/pages";
+import { Ambient } from "@/app/components/Ambient";
+import { MediaCard, MediaGrid } from "@/app/components/MediaCard";
+import { Container, PageHeader, SectionHeading } from "@/app/components/ui";
+import { films, findFilm } from "@/app/data/films";
 import { mediaItems } from "@/app/data/media";
-import BaseLayout from "../../components/BaseLayout";
-import { VideoPlayer } from "../../components/VideoPlayer";
-import { PageHeader } from "../../components/PageHeader";
+import { mediaPage } from "@/app/data/pages";
+
+// One group of videos per film, in the same order as films.js
+const groups = films
+  .map((film) => ({
+    film,
+    items: mediaItems.filter((item) => item.film === film.slug),
+  }))
+  .filter((group) => group.items.length > 0);
 
 export default function MediaContent() {
   return (
-    <BaseLayout>
+    <>
+      <Ambient images={[findFilm("cross-roads").poster]} />
       <PageHeader {...mediaPage} />
-      <MediasWrapper>
-        {mediaItems.map((item, index) => (
-          <MediaWrapper key={index}>
-            <VideoWrapper>
-              <VideoPlayer
-                url={item.url}
-                controls
-                width="100%"
-                height="100%"
-                config={{ file: { attributes: { preload: "none" } } }}
-              />
-            </VideoWrapper>
-            <DetailsWrapper>{item.description}</DetailsWrapper>
-          </MediaWrapper>
+      <Container>
+        {groups.map(({ film, items }) => (
+          <Group key={film.slug}>
+            <SectionHeading>{film.title}</SectionHeading>
+            <MediaGrid>
+              {items.map((item) => (
+                <MediaCard key={item.url} item={item} />
+              ))}
+            </MediaGrid>
+          </Group>
         ))}
-      </MediasWrapper>
-    </BaseLayout>
+      </Container>
+    </>
   );
 }
 
-const MediasWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: -100px auto 0;
-  gap: 3rem;
-  padding: 50px 0;
-`;
-
-const MediaWrapper = styled.div`
-  width: 850px;
-  height: 300px;
-  display: flex;
-  align-items: center;
-  background: #272727;
-  border-radius: 13px;
-
-  @media (max-width: 890px) {
-    width: calc(100% - 40px);
-    max-width: 533px;
-    height: auto;
-    flex-direction: column;
+const Group = styled.section`
+  & + & {
+    margin-top: clamp(48px, 7vw, 88px);
   }
-`;
-
-const VideoWrapper = styled.div`
-  width: 533px;
-  min-width: 533px;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 10px 13px 13px 10px;
-  background-color: grey;
-
-  @media (max-width: 890px) {
-    width: 100%;
-    min-width: 0;
-    height: auto;
-    aspect-ratio: 16 / 9;
-  }
-`;
-
-const DetailsWrapper = styled.div`
-  padding: 1.5rem;
-  color: white;
 `;
