@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import styled from "styled-components";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Ambient } from "@/app/components/Ambient";
 import { MediaCard, MediaGrid } from "@/app/components/MediaCard";
 import { VideoPlayer } from "@/app/components/VideoPlayer";
@@ -21,6 +21,8 @@ import { mediaItems } from "@/app/data/media";
 import { homePage } from "@/app/data/pages";
 import trophies from "../../../public/assets/trophies.jpg";
 
+const ROTATE_EVERY = 3000; // milliseconds
+
 const posters = films.map((film) => film.poster);
 
 const wins = films.flatMap((film) =>
@@ -32,6 +34,36 @@ const wins = films.flatMap((film) =>
 export default function HomeContent() {
   const [active, setActive] = useState(films.indexOf(featuredFilm));
   const film = films[active];
+
+  // The films take turns on the screen until the visitor picks or plays one, or
+  // presses pause. They also wait while the visitor is pointing at them, using
+  // the keyboard on them, or has scrolled past.
+  const theatre = useRef(null);
+  const [isRotating, setIsRotating] = useState(false);
+  const [isInUse, setIsInUse] = useState(false);
+  const [isInView, setIsInView] = useState(true);
+
+  useEffect(() => {
+    // Stay still for people who have asked their device for less motion
+    const lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setIsRotating(!lessMotion.matches);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.3 }
+    );
+    observer.observe(theatre.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isRotating || isInUse || !isInView) return;
+    const timer = setInterval(
+      () => setActive((current) => (current + 1) % films.length),
+      ROTATE_EVERY
+    );
+    return () => clearInterval(timer);
+  }, [isRotating, isInUse, isInView]);
 
   return (
     <>
@@ -47,26 +79,56 @@ export default function HomeContent() {
           <SoftText>{homePage.note}</SoftText>
         </Intro>
 
-        <Theatre aria-label="Our films">
+        <Theatre
+          ref={theatre}
+          aria-label="Our films"
+          onPointerEnter={(event) => {
+            if (event.pointerType === "mouse") setIsInUse(true);
+          }}
+          onPointerLeave={() => setIsInUse(false)}
+          onFocus={(event) => {
+            if (event.target.matches(":focus-visible")) setIsInUse(true);
+          }}
+          onBlur={() => setIsInUse(false)}
+        >
           <ScreenFrame>
-            {/* The key stops a playing video when another film is picked */}
-            <VideoPlayer
-              key={film.slug}
-              url={film.video}
-              title={film.title}
-              image={film.poster}
-              position={film.posterPosition}
-              sizes="(max-width: 1000px) 100vw, 760px"
-              priority
-            />
+            {films.map((item, index) => (
+              <Slide key={item.slug} $on={index === active}>
+                <VideoPlayer
+                  url={item.video}
+                  title={item.title}
+                  image={item.poster}
+                  position={item.posterPosition}
+                  sizes="(max-width: 1000px) 100vw, 760px"
+                  priority={item === featuredFilm}
+                  isActive={index === active}
+                  onPlay={() => setIsRotating(false)}
+                />
+              </Slide>
+            ))}
           </ScreenFrame>
           <NowShowing>
-            <div aria-live="polite">
-              <h2>{film.title}</h2>
-              <p>{film.tagline}</p>
-              <p>{filmFacts(film)}</p>
-            </div>
-            <SecondaryLink href={filmPath(film)}>About this film</SecondaryLink>
+            <Captions aria-live={isRotating ? "off" : "polite"}>
+              {films.map((item) => (
+                <Caption key={item.slug} $on={item === film}>
+                  <h2>{item.title}</h2>
+                  <p>{item.tagline}</p>
+                  <p>{filmFacts(item)}</p>
+                </Caption>
+              ))}
+            </Captions>
+            <Controls>
+              <SecondaryLink href={filmPath(film)}>About this film</SecondaryLink>
+              <RotateButton
+                type="button"
+                aria-label={isRotating ? "Pause rotation" : "Rotate films"}
+                onClick={() => setIsRotating(!isRotating)}
+              >
+                <i
+                  className={`bi ${isRotating ? "bi-pause-fill" : "bi-arrow-repeat"}`}
+                ></i>
+              </RotateButton>
+            </Controls>
           </NowShowing>
           <Reel>
             {films.map((item, index) => (
@@ -75,7 +137,10 @@ export default function HomeContent() {
                   type="button"
                   aria-label={`Show ${item.title}`}
                   aria-pressed={index === active}
-                  onClick={() => setActive(index)}
+                  onClick={() => {
+                    setActive(index);
+                    setIsRotating(false);
+                  }}
                 >
                   <Image
                     src={item.poster}
@@ -175,11 +240,54 @@ const Theatre = styled.section`
 
 const ScreenFrame = styled.div`
   ${panel}
+  display: grid;
   padding: clamp(6px, 0.8vw, 10px);
   border-radius: var(--radius);
+`;
 
-  > * {
-    border-radius: calc(var(--radius) - 8px);
+/* The films are stacked in the same place and fade from one to the next */
+const Slide = styled.div`
+  grid-area: 1 / 1;
+  min-width: 0;
+  border-radius: calc(var(--radius) - 8px);
+  opacity: ${(props) => (props.$on ? 1 : 0)};
+  visibility: ${(props) => (props.$on ? "visible" : "hidden")};
+  transition:
+    opacity 0.7s ease,
+    visibility 0.7s;
+`;
+
+/* Stacked too, so there is always room for the longest one and the page stays
+   still as the films change */
+const Captions = styled.div`
+  display: grid;
+  min-width: 0;
+`;
+
+const Caption = styled.div`
+  grid-area: 1 / 1;
+  visibility: ${(props) => (props.$on ? "visible" : "hidden")};
+`;
+
+const Controls = styled.div`
+  display: flex;
+  gap: 10px;
+`;
+
+const RotateButton = styled.button`
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 22px;
+  line-height: 1;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.22);
   }
 `;
 
