@@ -1,176 +1,213 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
 import styled from "styled-components";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ContactPopup } from "./ContactPopup";
-import logo from "../../../public/assets/logo.jpg";
+import { company, contactButtonLabel, routes } from "@/app/data/site";
+import { frosted } from "./ui";
 
 export const Header = () => {
   const pathName = usePathname();
-  const [showContactPopup, setShowContactPopup] = useState(false);
+  const [menuOpened, setMenuOpened] = useState(false);
+  const closeMenu = () => setMenuOpened(false);
 
-  const routesData = [
-    { path: "/", label: "Home" },
-    { path: "/filmography", label: "Filmography" },
-    { path: "/gallery", label: "Gallery" },
-    { path: "/media", label: "Media" },
-  ];
+  useEffect(() => {
+    if (!menuOpened) return;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setMenuOpened(false);
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpened]);
+
+  const links = routes.map((page) => {
+    const isCurrent =
+      pathName === page.path || pathName.startsWith(`${page.path}/`);
+    return (
+      <Route
+        key={page.path}
+        href={page.path}
+        onClick={closeMenu}
+        aria-current={isCurrent ? "page" : undefined}
+      >
+        {page.label}
+      </Route>
+    );
+  });
 
   return (
-    <>
-      <DisplayWrapper>
-        <LogoNameWrapper href="/">
-          <Logo src={logo} alt="TJF Motion Pictures" />
-          <Name>TJF Motion Pictures</Name>
-        </LogoNameWrapper>
-        <RoutesWrapper>
-          {routesData.map((page, index) => (
-            <Route
-              key={index}
-              href={page.path}
-              className={`${
-                pathName === page.path || pathName.startsWith(page.path + "/")
-                  ? "active"
-                  : ""
-              }`}
-            >
-              {page.label}
-            </Route>
-          ))}
-          <ContactBtn
-            onClick={() => {
-              setShowContactPopup(true);
-            }}
-          >
-            Let's Talk
-          </ContactBtn>
-        </RoutesWrapper>
-      </DisplayWrapper>
-      {showContactPopup && (
-        <ContactPopup
-          handleClose={() => {
-            setShowContactPopup(false);
-          }}
-        />
-      )}
-    </>
+    <Wrapper>
+      <Bar>
+        <Brand href="/" onClick={closeMenu}>
+          <Logo src={company.logo} alt="" sizes="44px" priority />
+          {company.name}
+        </Brand>
+        <DesktopNav aria-label="Main">{links}</DesktopNav>
+        <ContactLink href="#contact" onClick={closeMenu}>
+          {contactButtonLabel}
+        </ContactLink>
+        <MenuToggle
+          type="button"
+          aria-label={menuOpened ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpened}
+          aria-controls="mobile-menu"
+          onClick={() => setMenuOpened(!menuOpened)}
+        >
+          <i className={`bi ${menuOpened ? "bi-x-lg" : "bi-list"}`}></i>
+        </MenuToggle>
+      </Bar>
+      <MobileNav id="mobile-menu" aria-label="Main" hidden={!menuOpened}>
+        {links}
+        <Route href="#contact" onClick={closeMenu}>
+          {contactButtonLabel}
+        </Route>
+      </MobileNav>
+    </Wrapper>
   );
 };
 
-const DisplayWrapper = styled.div`
-  width: 850px;
+const mobile = "@media (max-width: 820px)";
+
+const Wrapper = styled.header`
   position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px;
-  border-radius: 40px;
-  background: rgba(0, 0, 0, 0.5);
-  box-shadow: 0 0px 20px rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(10.1px);
-  -webkit-backdrop-filter: blur(10.1px);
-  border: 1px solid rgba(0, 0, 0, 1);
-  z-index: 2;
-  transition: all 0.5s ease-in-out;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
 `;
 
-const LogoNameWrapper = styled(Link)`
+const Bar = styled.div`
+  ${frosted}
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 999px;
+`;
+
+const Brand = styled(Link)`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  padding-right: 8px;
+  border-radius: 999px;
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
   text-decoration: none;
-  transition: all 0.5s ease-in-out;
+  white-space: nowrap;
+
+  @media (max-width: 380px) {
+    font-size: 22px;
+    gap: 8px;
+  }
 `;
 
 const Logo = styled(Image)`
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  transition: all 0.5s ease-in-out;
 `;
 
-const Name = styled.p`
-  font-size: 20px;
-  font-weight: 600;
-  color: white;
-  transition: all 0.5s ease-in-out;
-`;
-
-const RoutesWrapper = styled.div`
+const DesktopNav = styled.nav`
   display: flex;
-  align-items: center;
-  gap: 5px;
-  transition: all 0.5s ease-in-out;
+  gap: 4px;
+
+  ${mobile} {
+    display: none;
+  }
 `;
 
 const Route = styled(Link)`
-  position: relative;
-  font-size: 16px;
-  color: white;
-  height: 40px;
-  text-decoration: none;
-  padding: 0px 10px 3px;
-  border-radius: 40px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease-in-out;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s;
 
   &:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.1);
   }
 
-  @media (max-width: 1024px) {
-    font-size: 15px;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 14px;
-  }
-
-  &::before {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    height: 2px;
-    background-color: white;
-    width: 0;
-    transform: translateX(-50%);
-    transition: width 0.3s ease-in-out, background-color 0.3s ease-in-out;
-  }
-
-  &:hover::before {
-    width: 60%;
-  }
-
-  &.active {
-    color: #b92314;
-    font-weight: 600;
-    &::before {
-      width: 60%;
-      background-color: #b92314;
-    }
+  &[aria-current] {
+    background: rgba(255, 255, 255, 0.18);
   }
 `;
 
-const ContactBtn = styled.button`
-  font-size: 20px;
+const ContactLink = styled.a`
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: white;
+  color: var(--navy);
+  font-size: 16px;
   font-weight: 600;
-  color: black;
-  background-color: white;
-  border-radius: 40px;
-  height: 40px;
-  padding: 0 15px;
-  transition: all 0.5s ease-in-out;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s;
 
   &:hover {
-    color: white;
-    background-color: #191e47;
+    background: #d9dcec;
+  }
+
+  @media (max-width: 480px) {
+    display: none;
+  }
+`;
+
+const MenuToggle = styled.button`
+  display: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 26px;
+  line-height: 1;
+
+  ${mobile} {
+    display: grid;
+  }
+`;
+
+const MobileNav = styled.nav`
+  ${frosted}
+  background: rgba(14, 18, 44, 0.86);
+  display: none;
+
+  ${mobile} {
+    display: grid;
+    gap: 4px;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: var(--radius);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  ${Route} {
+    min-height: 52px;
+    font-size: 18px;
+    border-radius: var(--radius-small);
   }
 `;

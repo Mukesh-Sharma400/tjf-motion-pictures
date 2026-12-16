@@ -1,37 +1,41 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# TJF Motion Pictures
 
-## Getting Started
+Website for TJF Motion Pictures, built with [Next.js](https://nextjs.org/) (App Router) and styled-components.
 
-First, run the development server:
+## Getting started
+
+Requires Node.js 24.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+| Command         | What it does                     |
+| --------------- | -------------------------------- |
+| `npm run dev`   | Start the development server     |
+| `npm run build` | Create a production build        |
+| `npm start`     | Serve the production build       |
+| `npm run lint`  | Check the code with ESLint       |
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Editing content
 
-## Learn More
+Text, films, photos and links live in `src/app/data`:
 
-To learn more about Next.js, take a look at the following resources:
+| File         | Contents                                                    |
+| ------------ | ----------------------------------------------------------- |
+| `site.js`    | Company details, menu, contact form settings, social links  |
+| `pages.js`   | Heading, introduction and search description for each page  |
+| `films.js`   | Films, with their awards, credits and videos                |
+| `gallery.js` | Photo albums                                                |
+| `media.js`   | Videos on the Media page                                    |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Adding a film
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Add its poster to `public/films` and its details to the top of `src/app/data/films.js`. Its page, card and place on the home page are created from that. Leave out `video` until the film can be watched.
 
-## Deploy on Vercel
+## Adding photos
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-"# tjf-motion-pictures" 
+Each photo needs two files in `public/gallery`: `name.jpg` (up to 1600px) and `name-sm.jpg` (640px). List it in `gallery.js` with the width and height of the large one.

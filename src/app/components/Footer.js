@@ -1,138 +1,84 @@
-import Link from "next/link";
-import Image from "next/image";
-import { useEffect } from "react";
+"use client";
+
 import styled from "styled-components";
-import logo from "../../../public/assets/logo.jpg";
+import { company, developer, socialLinks } from "@/app/data/site";
+import { Container } from "./ui";
 
-export const Footer = () => {
-  const currentYear = new Date().getFullYear();
+export const Footer = () => (
+  <Wrapper as="footer">
+    <Socials>
+      {socialLinks.map((social) => (
+        <li key={social.href}>
+          <a
+            href={social.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={social.label}
+          >
+            {social.icon ? (
+              <i className={`bi ${social.icon}`}></i>
+            ) : (
+              <b>{social.initial}</b>
+            )}
+          </a>
+        </li>
+      ))}
+    </Socials>
+    <p>
+      © {new Date().getFullYear()} {company.name}, {company.location}
+    </p>
+    <p>
+      Designed and developed by{" "}
+      <a href={developer.url} target="_blank" rel="noreferrer">
+        {developer.name}
+      </a>
+    </p>
+  </Wrapper>
+);
 
-  useEffect(() => {
-    const tooltipTriggerList = [].slice.call(
-      document.querySelectorAll('[data-bs-toggle="tooltip"]')
-    );
-    const tooltipList = tooltipTriggerList.map((tooltipTriggerEl) => {
-      return new window.bootstrap.Tooltip(tooltipTriggerEl);
-    });
-  }, []);
-
-  const socialLinks = [
-    {
-      className: "bi bi-facebook",
-      href: "https://www.facebook.com/MukeshSharma400",
-      tooltip: "Facebook",
-      ariaLabel: "Facebook",
-    },
-    {
-      className: "bi bi-twitter-x",
-      href: "https://twitter.com/mukesh_sharma36",
-      tooltip: "Twitter / X",
-      ariaLabel: "Twitter / X",
-    },
-    {
-      className: "bi bi-instagram",
-      href: "https://www.instagram.com/mukesh_sharma400",
-      tooltip: "Instagram",
-      ariaLabel: "Instagram",
-    },
-    {
-      className: "bi bi-threads",
-      href: "https://www.threads.net/mukesh_sharma400",
-      tooltip: "Threads",
-      ariaLabel: "Threads",
-    },
-    {
-      className: "bi bi-pinterest",
-      href: "https://www.threads.net/mukesh_sharma400",
-      tooltip: "Pinterest",
-      ariaLabel: "Pinterest",
-    },
-    {
-      className: "bi bi-youtube",
-      href: "https://www.threads.net/mukesh_sharma400",
-      tooltip: "YouTube",
-      ariaLabel: "YouTube",
-    },
-  ];
-
-  const routesData = [
-    { path: "/", label: "Home" },
-    { path: "/filmography", label: "Filmography" },
-    { path: "/gallery", label: "Gallery" },
-    { path: "/media", label: "Media" },
-  ];
-
-  return (
-    <DisplayWrapper>
-      <BottomWrapper>
-        <LeftSide>
-          <p>
-            © {currentYear} <span>TJF Motion Pictures</span>. All rights
-            reserved.
-          </p>
-        </LeftSide>
-        <RightSide>
-          <p>
-            Designed and Developed by{" "}
-            <a href="https://mukesh-sharma.vercel.app" target="_blank">
-              Mukesh Sharma
-            </a>
-          </p>
-        </RightSide>
-      </BottomWrapper>
-    </DisplayWrapper>
-  );
-};
-
-const DisplayWrapper = styled.div`
-  width: 100%;
-  height: 100%;
+const Wrapper = styled(Container)`
   display: flex;
-  flex-direction: column;
-  gap: 50px;
-  padding: 50px;
-  transition: all 0.5s ease-in-out;
-`;
-
-const BottomWrapper = styled.div`
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  color: white;
+  gap: 12px 28px;
+  padding-top: 40px;
+  padding-bottom: 40px;
   font-size: 15px;
-  transition: all 0.5s ease-in-out;
+  color: var(--text-soft);
 
-  @media (max-width: 768px) {
-    font-size: 13px;
+  p a {
+    color: var(--text);
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 820px) {
     flex-direction: column;
-    gap: 10px;
     text-align: center;
   }
 `;
 
-const LeftSide = styled.div`
-  transition: all 0.5s ease-in-out;
-
-  span {
-    font-weight: 600;
-  }
-`;
-
-const RightSide = styled.div`
-  transition: all 0.5s ease-in-out;
+const Socials = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 
   a {
-    color: white;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--glass-light);
+    border: 1px solid var(--glass-edge);
+    color: var(--text);
+    font-size: 19px;
+    line-height: 1;
     text-decoration: none;
-    transition: all 0.5s ease-in-out;
+    transition: background-color 0.2s;
 
-    font-weight: 600;
     &:hover {
-      cursor: pointer;
-      color: royalBlue;
+      background: rgba(255, 255, 255, 0.22);
     }
   }
 `;

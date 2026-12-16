@@ -1,12 +1,9 @@
-"use client";
+import HomeContent from "./HomeContent";
+import { pageMetadata } from "@/app/metadata";
+import { homePage } from "@/app/data/pages";
 
-import { Hero } from "../sections/Hero";
-import BaseLayout from "../components/BaseLayout";
+export const metadata = pageMetadata({ ...homePage.seo, path: "/" });
 
 export default function Home() {
-  return (
-    <BaseLayout>
-      <Hero />
-    </BaseLayout>
-  );
+  return <HomeContent />;
 }
