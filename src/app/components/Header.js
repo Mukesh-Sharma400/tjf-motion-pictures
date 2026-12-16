@@ -132,10 +132,6 @@ const MenuToggle = styled.button`
   border-radius: 50%;
   background: transparent;
 
-  &:focus-visible {
-    box-shadow: 0 0 0 2px white;
-  }
-
   @media (max-width: 890px) {
     display: flex;
   }

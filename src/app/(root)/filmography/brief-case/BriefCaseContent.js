@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
+import Image from "next/image";
 import styled from "styled-components";
-import { films, moreVideos } from "@/app/data/films";
+import { filmPath, films, moreVideos } from "@/app/data/films";
 import BaseLayout from "../../../components/BaseLayout";
 import { VideoPlayer } from "../../../components/VideoPlayer";
 
@@ -37,9 +39,14 @@ export default function BriefCaseContent() {
   );
 }
 
+// Links to the film's page once it has a video to watch
 const MoreVideoItem = ({ video }) => (
-  <MoreVideoWrapper>
-    <MoreVideoThumbnail />
+  <MoreVideoWrapper
+    {...(video.videoUrl && { as: Link, href: filmPath(video) })}
+  >
+    <MoreVideoThumbnail>
+      {video.poster && <MoreVideoPoster src={video.poster} alt="" />}
+    </MoreVideoThumbnail>
     <MoreVideoDetails>
       <MoreVideoTitle>{video.title}</MoreVideoTitle>
       <MoreVideoDescription>{video.description}</MoreVideoDescription>
@@ -95,8 +102,9 @@ const DetailsWrapper = styled.div`
   gap: 0.5rem;
 `;
 
-const VideoTitle = styled.p`
+const VideoTitle = styled.h1`
   font-size: 18px;
+  line-height: 1.5;
   font-weight: bold;
 `;
 
@@ -129,6 +137,7 @@ const MoreVideosWrapper = styled.div`
 const MoreVideoWrapper = styled.div`
   display: flex;
   gap: 0.5rem;
+  text-decoration: none;
 `;
 
 const MoreVideoThumbnail = styled.div`
@@ -144,6 +153,12 @@ const MoreVideoThumbnail = styled.div`
     min-width: 130px;
     height: 76px;
   }
+`;
+
+const MoreVideoPoster = styled(Image)`
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 `;
 
 const MoreVideoDetails = styled.div`

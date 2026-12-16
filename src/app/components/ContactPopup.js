@@ -7,6 +7,7 @@ import { useEffect, useId, useRef, useState } from "react";
 export const ContactPopup = ({ handleClose }) => {
   const form = useRef();
   const closeBtnRef = useRef(null);
+  const popupRef = useRef(null);
   const fieldId = useId();
   const timeoutRef = useRef(null);
   const isClosingRef = useRef(false);
@@ -116,9 +117,29 @@ export const ContactPopup = ({ handleClose }) => {
     };
   }, []);
 
+  // Keeps Tab inside the popup while it is open
+  const trapFocus = (event) => {
+    const focusable = popupRef.current.querySelectorAll(
+      "button:not(:disabled), input, textarea"
+    );
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement;
+    const isOutside = !popupRef.current.contains(active);
+
+    if (event.shiftKey && (active === first || isOutside)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (active === last || isOutside)) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") closePopup();
+      if (event.key === "Tab" && !isClosingRef.current) trapFocus(event);
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
@@ -131,6 +152,7 @@ export const ContactPopup = ({ handleClose }) => {
       </ToastWrapper>
       <PopupOverlay $opacity={opacity}>
         <PopupContainer
+          ref={popupRef}
           $opacity={opacity}
           role="dialog"
           aria-modal="true"
@@ -267,10 +289,6 @@ const CloseBtn = styled.button`
   color: #b92314;
   cursor: pointer;
   transition: all 0.5s ease-in-out;
-
-  &:focus-visible {
-    box-shadow: 0 0 0 2px white;
-  }
 `;
 
 const ContactForm = styled.form`
@@ -381,9 +399,5 @@ const Button = styled.button`
   &:disabled {
     opacity: 0.6;
     cursor: not-allowed;
-  }
-
-  &:focus-visible {
-    box-shadow: 0 0 0 2px white;
   }
 `;

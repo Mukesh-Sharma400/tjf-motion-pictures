@@ -23,8 +23,9 @@ export const films = {
     title: "The Guilt | Hindi Short Film | Kushal Jadhav | Hook Films",
     description:
       "The Short film unfolds as a down falling gangster finds himself in the midst of a dilemma, due to defeated fortune, standing in the way of his mental peace. Dealing with the guilt and sin, the past stands undeniable and hazy. Living in his final moments and getting through his days of Guilt, will he be able to make it in the end or will eventually succumb to his deeds.",
+    poster: filmPoster,
   },
-  // TODO: pages for these two are still blank
+  // TODO: these two, and The Guilt, have no page content yet
   crossRoads: { slug: "cross-roads", title: "Cross Roads" },
   walkInTheDark: { slug: "walk-in-the-dark", title: "Walk in the Dark" },
 };

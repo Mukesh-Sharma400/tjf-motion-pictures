@@ -1,18 +1,8 @@
-import { useEffect } from "react";
 import styled from "styled-components";
 import { company, developer } from "@/app/data/site";
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
-
-  useEffect(() => {
-    const tooltipTriggerList = [].slice.call(
-      document.querySelectorAll('[data-bs-toggle="tooltip"]')
-    );
-    const tooltipList = tooltipTriggerList.map((tooltipTriggerEl) => {
-      return new window.bootstrap.Tooltip(tooltipTriggerEl);
-    });
-  }, []);
 
   return (
     <DisplayWrapper>

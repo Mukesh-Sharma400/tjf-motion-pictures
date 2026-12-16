@@ -1,7 +1,7 @@
-"use client";
+import { notFound } from "next/navigation";
 
-import BaseLayout from "../../../components/BaseLayout";
-
+// TODO: shows "not found" until this film has content. See brief-case for an
+// example of a finished page.
 export default function TheGuilt() {
-  return <BaseLayout></BaseLayout>;
+  notFound();
 }

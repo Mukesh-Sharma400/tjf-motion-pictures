@@ -26,7 +26,11 @@ export const Hero = () => {
           <MySlideWrapper key={index}>
             <MySlide>
               <SlideImageWrapper>
-                <SlideImage src={slide.image} alt={slide.title} />
+                <SlideImage
+                  src={slide.image}
+                  alt={slide.title}
+                  priority={index === 0}
+                />
               </SlideImageWrapper>
             </MySlide>
             <SlideDetailsWrapper>
@@ -51,6 +55,11 @@ const MySlider = styled(Slider)`
   width: 100%;
   margin: 0 auto;
   transition: all 0.5s ease-in-out;
+
+  /* Keep keyboard focus off the links in faded-out slides */
+  .slick-slide[aria-hidden="true"] a {
+    visibility: hidden;
+  }
 `;
 
 const MySlideWrapper = styled.div`
@@ -112,13 +121,23 @@ const StyledArrowButton = styled.button`
 `;
 
 const StyledNextArrow = ({ onClick }) => (
-  <StyledArrowButton className="next" onClick={onClick}>
+  <StyledArrowButton
+    type="button"
+    aria-label="Next slide"
+    className="next"
+    onClick={onClick}
+  >
     <i className="bi bi-caret-right-fill"></i>
   </StyledArrowButton>
 );
 
 const StyledPrevArrow = ({ onClick }) => (
-  <StyledArrowButton className="prev" onClick={onClick}>
+  <StyledArrowButton
+    type="button"
+    aria-label="Previous slide"
+    className="prev"
+    onClick={onClick}
+  >
     <i className="bi bi-caret-left-fill"></i>
   </StyledArrowButton>
 );
@@ -147,6 +166,12 @@ const StyledDots = styled.ul`
       border-radius: 20px;
       background-color: white;
       transform: scale(1.2);
+    }
+
+    /* The button inside is transparent, so outline the dot instead */
+    &:has(button:focus-visible) {
+      outline: 2px solid white;
+      outline-offset: 2px;
     }
 
     button {
