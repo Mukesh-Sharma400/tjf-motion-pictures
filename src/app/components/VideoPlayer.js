@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import styled from "styled-components";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { frosted } from "./ui";
 
 const youtubePlayerUrl = (url, start = 0) =>
@@ -21,8 +21,16 @@ export const VideoPlayer = ({
   position,
   sizes,
   priority,
+  isActive = true,
+  onPlay,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
+
+  // Stop the video when it is no longer the one being shown
+  useEffect(() => {
+    if (!isActive) setIsPlaying(false);
+  }, [isActive]);
+
   const isOnFacebook = url?.includes("facebook.com");
 
   return (
@@ -61,7 +69,10 @@ export const VideoPlayer = ({
             <PlayButton
               type="button"
               aria-label={`Play ${title}`}
-              onClick={() => setIsPlaying(true)}
+              onClick={() => {
+                setIsPlaying(true);
+                onPlay?.();
+              }}
             >
               <PlayIcon>
                 <i className="bi bi-play-fill"></i>
