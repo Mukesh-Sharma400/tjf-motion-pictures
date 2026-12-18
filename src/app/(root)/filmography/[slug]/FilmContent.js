@@ -21,7 +21,7 @@ export default function FilmContent({ slug }) {
   const otherFilms = films.filter((other) => other !== film);
 
   const details = (
-    <Details>
+    <Details data-aos="fade-up">
       <h1>{film.title}</h1>
       <Facts>{filmFacts(film)}</Facts>
       <Tagline>{film.tagline}</Tagline>
@@ -30,7 +30,7 @@ export default function FilmContent({ slug }) {
   );
 
   const awards = (
-    <AwardList>
+    <AwardList data-aos="fade-up" data-aos-delay="100">
       {film.awards.map((award) => (
         <li key={award.title + award.festival}>
           <h3>{award.title}</h3>
@@ -48,7 +48,7 @@ export default function FilmContent({ slug }) {
       <Top>
         {film.video ? (
           <>
-            <Frame>
+            <Frame data-aos="fade-up">
               <VideoPlayer
                 url={film.video}
                 title={film.title}
@@ -64,7 +64,7 @@ export default function FilmContent({ slug }) {
           </>
         ) : (
           <Columns>
-            <Frame>
+            <Frame data-aos="fade-right">
               <Poster
                 src={film.poster}
                 alt={`${film.title} poster`}
@@ -81,7 +81,7 @@ export default function FilmContent({ slug }) {
       </Top>
 
       <Section aria-label="Credits">
-        <Billing>
+        <Billing data-aos="fade-up">
           {film.credits.map((credit) => (
             <div key={credit.role}>
               <dt>{credit.role}</dt> <dd>{credit.names}</dd>
@@ -92,20 +92,28 @@ export default function FilmContent({ slug }) {
 
       {videos.length > 0 && (
         <Section>
-          <SectionHeading>At the festivals</SectionHeading>
+          <SectionHeading data-aos="fade-up">At the festivals</SectionHeading>
           <MediaGrid>
-            {videos.map((item) => (
-              <MediaCard key={item.url} item={item} />
+            {videos.map((item, index) => (
+              <MediaCard
+                key={item.url}
+                item={item}
+                delay={(index % 3) * 100}
+              />
             ))}
           </MediaGrid>
         </Section>
       )}
 
       <Section>
-        <SectionHeading>More films</SectionHeading>
+        <SectionHeading data-aos="fade-up">More films</SectionHeading>
         <FilmGrid>
-          {otherFilms.map((other) => (
-            <FilmCard key={other.slug} film={other} />
+          {otherFilms.map((other, index) => (
+            <FilmCard
+              key={other.slug}
+              film={other}
+              delay={(index % 4) * 80}
+            />
           ))}
         </FilmGrid>
       </Section>

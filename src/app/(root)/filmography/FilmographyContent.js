@@ -13,8 +13,13 @@ export default function FilmographyContent() {
       <PageHeader {...filmographyPage} />
       <Container>
         <FilmGrid $showcase>
-          {films.map((film) => (
-            <FilmCard key={film.slug} film={film} showDescription />
+          {films.map((film, index) => (
+            <FilmCard
+              key={film.slug}
+              film={film}
+              showDescription
+              delay={(index % 3) * 100}
+            />
           ))}
         </FilmGrid>
       </Container>

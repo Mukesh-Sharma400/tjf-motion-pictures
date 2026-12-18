@@ -104,7 +104,7 @@ export const Contact = () => {
   return (
     <Section id="contact">
       <Card>
-        <Photo>
+        <Photo data-aos="fade-right">
           <Image
             src={teamPhoto}
             alt="The TJF Motion Pictures crew on set with a camera and clapperboard"
@@ -113,7 +113,7 @@ export const Contact = () => {
             sizes="(max-width: 900px) 100vw, 560px"
           />
         </Photo>
-        <Body>
+        <Body data-aos="fade-up" data-aos-delay="100">
           <SectionHeading>Get in touch</SectionHeading>
           <Email href={`mailto:${company.email}`}>{company.email}</Email>
           <Form ref={form} onSubmit={handleSubmit} noValidate>

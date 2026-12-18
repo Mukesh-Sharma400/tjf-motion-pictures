@@ -122,7 +122,9 @@ const PageHeaderWrapper = styled(Container).attrs({ as: "header" })`
 
 export const PageHeader = ({ heading, description }) => (
   <PageHeaderWrapper>
-    <h1>{heading}</h1>
-    <SoftText>{description}</SoftText>
+    <h1 data-aos="fade-up">{heading}</h1>
+    <SoftText data-aos="fade-up" data-aos-delay="80">
+      {description}
+    </SoftText>
   </PageHeaderWrapper>
 );

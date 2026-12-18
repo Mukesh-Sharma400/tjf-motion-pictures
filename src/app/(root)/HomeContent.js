@@ -70,18 +70,24 @@ export default function HomeContent() {
       <Ambient images={posters} active={active} />
       <Hero>
         <Intro>
-          <h1>{homePage.heading}</h1>
-          <SoftText>{homePage.description}</SoftText>
-          <Actions>
+          <h1 data-aos="fade-up">{homePage.heading}</h1>
+          <SoftText data-aos="fade-up" data-aos-delay="80">
+            {homePage.description}
+          </SoftText>
+          <Actions data-aos="fade-up" data-aos-delay="160">
             <PrimaryLink href="/filmography">Watch our films</PrimaryLink>
             <SecondaryLink href="#contact">Work with us</SecondaryLink>
           </Actions>
-          <SoftText>{homePage.note}</SoftText>
+          <SoftText data-aos="fade-up" data-aos-delay="240">
+            {homePage.note}
+          </SoftText>
         </Intro>
 
         <Theatre
           ref={theatre}
           aria-label="Our films"
+          data-aos="fade-left"
+          data-aos-delay="150"
           onPointerEnter={(event) => {
             if (event.pointerType === "mouse") setIsInUse(true);
           }}
@@ -158,7 +164,7 @@ export default function HomeContent() {
 
       <Section>
         <Awards>
-          <AwardsPhoto>
+          <AwardsPhoto data-aos="fade-right">
             <Image
               src={trophies}
               alt="Three trophies won by A Brief Case, from Moonwhite, Rangkarmi and Rajasthan film festivals"
@@ -168,10 +174,16 @@ export default function HomeContent() {
             />
           </AwardsPhoto>
           <div>
-            <SectionHeading>Award-winning films</SectionHeading>
+            <SectionHeading data-aos="fade-up">
+              Award-winning films
+            </SectionHeading>
             <ul>
-              {wins.map((win) => (
-                <Win key={`${win.film}-${win.title}`}>
+              {wins.map((win, index) => (
+                <Win
+                  key={`${win.film}-${win.title}`}
+                  data-aos="fade-up"
+                  data-aos-delay={index * 80}
+                >
                   <h3>{win.title}</h3>
                   <span>{win.film}</span>
                   <p>
@@ -185,13 +197,13 @@ export default function HomeContent() {
       </Section>
 
       <Section>
-        <SectionHeading>From the festivals</SectionHeading>
+        <SectionHeading data-aos="fade-up">From the festivals</SectionHeading>
         <MediaGrid>
-          {mediaItems.slice(0, 3).map((item) => (
-            <MediaCard key={item.url} item={item} />
+          {mediaItems.slice(0, 3).map((item, index) => (
+            <MediaCard key={item.url} item={item} delay={index * 100} />
           ))}
         </MediaGrid>
-        <Actions>
+        <Actions data-aos="fade-up">
           <SecondaryLink href="/media">All videos</SecondaryLink>
           <SecondaryLink href="/gallery">Photo gallery</SecondaryLink>
         </Actions>

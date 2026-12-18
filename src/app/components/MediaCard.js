@@ -4,8 +4,9 @@ import styled from "styled-components";
 import { VideoPlayer } from "./VideoPlayer";
 import { panel } from "./ui";
 
-export const MediaCard = ({ item }) => (
-  <Card>
+// `delay` (milliseconds) staggers the fade-in of cards in a grid
+export const MediaCard = ({ item, delay = 0 }) => (
+  <Card data-aos="fade-up" data-aos-delay={delay}>
     <VideoPlayer
       url={item.url}
       start={item.start}
