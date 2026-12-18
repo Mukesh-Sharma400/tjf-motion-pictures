@@ -6,8 +6,9 @@ import styled, { css } from "styled-components";
 import { filmFacts, filmPath } from "@/app/data/films";
 import { panel } from "./ui";
 
-export const FilmCard = ({ film, showDescription }) => (
-  <Card href={filmPath(film)}>
+// `delay` (milliseconds) staggers the fade-in of cards in a grid
+export const FilmCard = ({ film, showDescription, delay = 0 }) => (
+  <Card href={filmPath(film)} data-aos="fade-up" data-aos-delay={delay}>
     <Poster>
       <Image
         src={film.poster}

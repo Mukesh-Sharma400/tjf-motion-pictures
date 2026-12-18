@@ -24,10 +24,14 @@ export default function MediaContent() {
       <Container>
         {groups.map(({ film, items }) => (
           <Group key={film.slug}>
-            <SectionHeading>{film.title}</SectionHeading>
+            <SectionHeading data-aos="fade-up">{film.title}</SectionHeading>
             <MediaGrid>
-              {items.map((item) => (
-                <MediaCard key={item.url} item={item} />
+              {items.map((item, index) => (
+                <MediaCard
+                  key={item.url}
+                  item={item}
+                  delay={(index % 3) * 100}
+                />
               ))}
             </MediaGrid>
           </Group>

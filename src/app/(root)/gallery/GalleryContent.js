@@ -46,7 +46,7 @@ export default function GalleryContent() {
       <PageHeader {...galleryPage} />
       <Container>
         {albums.map((album) => (
-          <Album key={album.id} id={album.id}>
+          <Album key={album.id} id={album.id} data-aos="fade-up">
             <h2>{album.name}</h2>
             <p>
               {album.when} · {album.photos.length} photos

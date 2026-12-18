@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 
 import "./globals.css";
 import StyledComponentsRegistry from "./registry";
+import { Aos } from "./components/Aos";
 import { Header } from "./components/Header";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
@@ -39,6 +40,7 @@ export default function Layout({ children }) {
           <Contact />
           <Footer />
         </StyledComponentsRegistry>
+        <Aos />
         <Analytics />
       </body>
     </html>
