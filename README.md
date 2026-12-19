@@ -36,6 +36,16 @@ Text, films, photos and links live in `src/app/data`:
 
 Add its poster to `public/films` and its details to the top of `src/app/data/films.js`. Its page, card and place on the home page are created from that. Leave out `video` until the film can be watched.
 
+## Instagram photos and reels
+
+The Gallery page shows the newest Instagram posts and reels, which open and play on the site. New posts appear within about an hour. Without a token the section is hidden.
+
+1. The Instagram account must be a Business or Creator account (free, in the Instagram app's settings).
+2. At [developers.facebook.com](https://developers.facebook.com/apps), create a Business app, add Instagram with Instagram login, connect the account with the `instagram_business_basic` permission and generate a token.
+3. Set it as `INSTAGRAM_ACCESS_TOKEN` in Vercel and redeploy. For local work, put it in `.env.local` (see `.env.example`). Never commit it.
+
+A token lasts 60 days. The site asks Instagram to renew it each week while it is in use. If posts stop updating, generate a new token and replace the old one.
+
 ## Adding photos
 
 Each photo needs two files in `public/gallery`: `name.jpg` (up to 1600px) and `name-sm.jpg` (640px). List it in `gallery.js` with the width and height of the large one.

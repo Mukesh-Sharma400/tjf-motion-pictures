@@ -5,22 +5,82 @@ import briefCase from "../../../public/films/brief-case.jpg";
 import crossRoads from "../../../public/films/cross-roads.jpg";
 import newtonsPendulum from "../../../public/films/newtons-pendulum.jpg";
 import theGuilt from "../../../public/films/the-guilt.jpg";
+import tichiTeePaachVarsha from "../../../public/films/tichi-tee-paach-varsha.jpg";
 import walkInTheDark from "../../../public/films/walk-in-the-dark.jpg";
 
 // `posterPosition` is the part of the poster kept when it is cropped to 16:9.
 // `video` is a YouTube address. A film without one shows its poster instead.
-// `awards` with `won: true` are also listed on the home page.
+// `awards` marked `won: true` are also listed on the home page. Mark only the main
+// ones, to keep that list short.
 export const films = [
+  {
+    slug: "tichi-tee-paach-varsha",
+    title: "Tichi Tee Paach Varsha",
+    year: 2024,
+    minutes: 24,
+    tagline: "Her five years",
+    description:
+      "A Marathi short film about Prerna, a 24-year-old in 2001, as she faces the trials of a job interview and juggles family responsibilities. Spanning five crucial years, it is a story of grit and self-discovery.",
+    poster: tichiTeePaachVarsha,
+    posterPosition: "50% 50%",
+    video: "https://youtu.be/Wm5gVQZFq6A",
+    awards: [
+      {
+        title: "Best Short Film",
+        festival: "ICA International Cultural Artifact Film Festival",
+        year: 2024,
+        won: true,
+      },
+      {
+        title: "Best Actress",
+        festival: "Screen Lights International",
+        year: 2024,
+        won: true,
+      },
+      {
+        title: "Official selection",
+        festival: "Mumbai Indie Film Festival",
+        year: 2024,
+      },
+    ],
+    credits: [
+      {
+        role: "Starring",
+        names:
+          "Nupur Karmarkar as Prerna, Kiran Patil as Prakash Nimkar, Sanjit Pendnekar as Aditya Patil, Shlok Rane as Sanket Gurav, Arun Waman Kamble, Shruti Ghogare, Sonia Telang, Abhishek Mate, Sanjay Kamble",
+      },
+      { role: "Produced by", names: "Harishchandra Jadhav" },
+      { role: "Directed by", names: "Kushal Jadhav" },
+      { role: "Story and dialogues", names: "Kushal Jadhav" },
+      { role: "Screenplay", names: "Kushal Jadhav, Akash Gawli" },
+      { role: "Cinematography", names: "Rahul Dixit" },
+      { role: "Art director", names: "Kushal Jadhav" },
+      { role: "Assistant directors", names: "Akash Gawli, Aditya Tambe" },
+      { role: "Visual effects by", names: "Aditya Tambe" },
+      {
+        role: "Music",
+        names: "The Hertz Audio, Anish Kunjumon, Lalruatsanga Hmar",
+      },
+      { role: "Sound design", names: "Mohammed Alamsha Wahab, Rajendra Ray" },
+      { role: "Sound recordist", names: "Sumit Mandel" },
+      { role: "Sound mix", names: "Nova J Boruah" },
+      { role: "Costume design", names: "Mohini Pawar" },
+      { role: "Makeup and hair", names: "Tanveer, Zara" },
+      { role: "Colorist", names: "Set Frame Productions" },
+      { role: "Released by", names: "Pocket Films" },
+    ],
+  },
   {
     slug: "newtons-pendulum",
     title: "Newton's Pendulum",
     year: 2022,
-    status: "Coming soon",
+    minutes: 27,
     tagline: "Starring Shishir Sharma and Kiran Patil",
     description:
-      "The newest thriller from director Kushal Jadhav and writer Abhishek Pandurangi, the team behind A Brief Case. It has already won at festivals in Goa and Rajasthan.",
+      "On his last day at work, renowned psychiatrist Dr. Vaidya's office is hijacked by Ajay. With voices in his head and a gun in his hand, Ajay confronts Dr. Vaidya on events of the past that were never meant to be. A psychological thriller with a social message, it explores mental illness from opposite points of view: a doctor's and a patient's.",
     poster: newtonsPendulum,
     posterPosition: "50% 78%",
+    video: "https://youtu.be/15bYjuKyWaM",
     awards: [
       {
         title: "Best Director (Jury)",
@@ -39,6 +99,15 @@ export const films = [
         festival: "Mumbai Indie Film Festival",
         year: 2022,
       },
+      { title: "Best International Short Film", festival: "Scarab Film Festival", year: 2022 },
+      { title: "Best Medium Length Film", festival: "Cotswold International Film Festival", year: 2022 },
+      { title: "Best Actor, Shishir Sharma", festival: "Cotton City International Film Festival", year: 2022 },
+      { title: "Best Actor, Shishir Sharma", festival: "Thinking Hat Fiction Challenge", year: 2022 },
+      { title: "Best Actor, Shishir Sharma", festival: "Moonwhite Films International Film Fest", year: 2022 },
+      { title: "Best Editor, Kushal Jadhav", festival: "Indo-Global International Film Festival", year: 2022 },
+      { title: "Best Screenplay, Abhishek Pandurangi", festival: "Indo-Global International Film Festival", year: 2022 },
+      { title: "Honorable Jury Mention", festival: "12th Dada Saheb Phalke Film Festival", year: 2022 },
+      { title: "Best Film (Special Jury)", festival: "Global Film and Music Festival, USA", year: 2022 },
     ],
     credits: [
       {
@@ -54,6 +123,8 @@ export const films = [
       { role: "Art director", names: "Rajita Sapte" },
       { role: "Visual effects by", names: "Aditya Tambe" },
       { role: "Head stylist", names: "Naina Pareek Sanghvi" },
+      { role: "Makeup", names: "Vasu" },
+      { role: "Transcription and subtitles", names: "Monika Goyal" },
       { role: "Project head", names: "Kumar Eshwar" },
     ],
   },

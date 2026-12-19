@@ -12,6 +12,7 @@ import "yet-another-react-lightbox/styles.css";
 import "yet-another-react-lightbox/plugins/captions.css";
 import "yet-another-react-lightbox/plugins/counter.css";
 import { Ambient } from "@/app/components/Ambient";
+import { InstagramFeed } from "@/app/components/InstagramFeed";
 import { Container, PageHeader, panel } from "@/app/components/ui";
 import { findFilm } from "@/app/data/films";
 import { albums } from "@/app/data/gallery";
@@ -36,7 +37,7 @@ const slides = (album) =>
     description: photo.caption,
   }));
 
-export default function GalleryContent() {
+export default function GalleryContent({ instagramPosts }) {
   const [openAlbum, setOpenAlbum] = useState(albums[0]);
   const [index, setIndex] = useState(-1);
 
@@ -44,6 +45,7 @@ export default function GalleryContent() {
     <>
       <Ambient images={[findFilm("the-guilt").poster]} />
       <PageHeader {...galleryPage} />
+      <InstagramFeed posts={instagramPosts} />
       <Container>
         {albums.map((album) => (
           <Album key={album.id} id={album.id} data-aos="fade-up">
