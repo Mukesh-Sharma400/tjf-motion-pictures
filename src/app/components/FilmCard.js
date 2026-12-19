@@ -32,7 +32,7 @@ export const FilmGrid = styled.div`
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
   gap: clamp(16px, 2.2vw, 28px);
 
-  /* Two large cards, then rows of three */
+  /* Rows of three. Two large cards come first when that fills the last row */
   ${(props) =>
     props.$showcase &&
     css`
@@ -45,7 +45,8 @@ export const FilmGrid = styled.div`
           grid-column: span 2;
         }
 
-        > :nth-child(-n + 2) {
+        > :first-child:nth-last-child(3n + 2),
+        > :first-child:nth-last-child(3n + 2) + * {
           grid-column: span 3;
         }
       }

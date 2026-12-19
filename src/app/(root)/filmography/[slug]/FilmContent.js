@@ -29,7 +29,7 @@ export default function FilmContent({ slug }) {
     </Details>
   );
 
-  const awards = (
+  const awards = film.awards.length > 0 && (
     <AwardList data-aos="fade-up" data-aos-delay="100">
       {film.awards.map((award) => (
         <li key={award.title + award.festival}>
@@ -53,6 +53,7 @@ export default function FilmContent({ slug }) {
                 url={film.video}
                 title={film.title}
                 image={film.poster}
+                position={film.posterPosition}
                 sizes="(max-width: 1280px) 100vw, 1180px"
                 priority
               />

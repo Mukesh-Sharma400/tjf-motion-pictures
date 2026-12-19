@@ -16,11 +16,11 @@ export const filmographyPage = {
   seo: {
     title: "Filmography",
     description:
-      "Watch Hindi short films by TJF Motion Pictures: A Brief Case, Crossroads, The Guilt and A Walk in the Dark.",
+      "Watch Hindi and Marathi short films by TJF Motion Pictures, including Tichi Tee Paach Varsha, Newton's Pendulum and A Brief Case.",
   },
   heading: "Filmography",
   description:
-    "Five short films directed by Kushal Jadhav. Four are free to watch right here.",
+    "Six short films directed by Kushal Jadhav, all free to watch right here.",
 };
 
 export const galleryPage = {
