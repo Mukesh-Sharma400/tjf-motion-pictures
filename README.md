@@ -2,6 +2,10 @@
 
 Website for TJF Motion Pictures, built with [Next.js](https://nextjs.org/) (App Router) and styled-components.
 
+![The home page, with the latest films](./thumbnail.webp)
+
+**Live site:** https://tjf-motion-pictures.vercel.app
+
 ## Getting started
 
 Requires Node.js 24.
@@ -49,3 +53,7 @@ A token lasts 60 days. The site asks Instagram to renew it each week while it is
 ## Adding photos
 
 Each photo needs two files in `public/gallery`: `name.jpg` (up to 1600px) and `name-sm.jpg` (640px). List it in `gallery.js` with the width and height of the large one.
+
+## Author
+
+Designed and developed by [Mukesh Sharma](https://mukesh-sharma.vercel.app/).
